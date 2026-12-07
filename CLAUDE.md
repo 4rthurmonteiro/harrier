@@ -21,7 +21,7 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 
 - Remoto de preferência (modelo de trabalho configurável no YAML).
 - Regimes aceitos: contractor internacional em USD ou EUR, CLT, PJ, freela e contrato curto. No Brasil vale BRL (vagas CLT/PJ, editais e consultorias).
-- Perfil Staff/Lead Flutter, mas buscar também AI Engineer, IoT/edge e mobile em geral.
+- Perfil Staff/Lead Flutter, mas buscar também AI-native (Agentic Engineer, AI-Native Software Engineer), AI Engineer, Forward Deployed Engineer, produtividade de dev, IoT/edge e mobile em geral. Títulos e palavras-chave da descrição em `criteria.example.yaml`.
 - Aceita part-time.
 - Base no Brasil.
 
