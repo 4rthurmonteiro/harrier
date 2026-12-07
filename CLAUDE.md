@@ -22,7 +22,7 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 - Só remoto, pagamento em USD ou EUR (exceto editais e consultorias no Brasil, que pagam em BRL).
 - Perfil Staff/Lead Flutter, mas buscar também AI Engineer, IoT/edge e mobile em geral.
 - Aceita part-time, freela e contrato curto.
-- Base no Brasil, fuso UTC-3.
+- Base no Brasil.
 
 ## Pacotes planejados
 
