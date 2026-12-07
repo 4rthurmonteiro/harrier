@@ -4,7 +4,7 @@ Este arquivo resume o que foi decidido no chat do claude.ai em 07/12/2026, antes
 
 ## O que é
 
-Ferramenta open-source (MIT), irmã do Kestrel (github.com/4rthurmonteiro/kestrel). Roda uma vez por dia, junta oportunidades de receita de várias fontes e manda por email só as que valem a pena, com nota e motivo. Entra tudo que possa virar contrato: vaga remota em USD ou EUR, freela, consultoria (Sebrae, licitações) e edital de fomento.
+Ferramenta open-source (MIT), irmã do Kestrel (github.com/4rthurmonteiro/kestrel). Roda uma vez por dia, junta oportunidades de receita de várias fontes e manda por email só as que valem a pena, com nota e motivo. O foco é achar oportunidades boas, seja qual for o regime: vaga internacional em USD ou EUR, vaga no Brasil CLT ou PJ, freela, consultoria (Sebrae, licitações) e edital de fomento.
 
 Objetivo: ninguém precisar garimpar vagas todo dia.
 
@@ -19,16 +19,17 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 
 ## Critérios padrão (perfil inicial)
 
-- Só remoto, pagamento em USD ou EUR (exceto editais e consultorias no Brasil, que pagam em BRL).
+- Remoto de preferência (modelo de trabalho configurável no YAML).
+- Regimes aceitos: contractor internacional em USD ou EUR, CLT, PJ, freela e contrato curto. No Brasil vale BRL (vagas CLT/PJ, editais e consultorias).
 - Perfil Staff/Lead Flutter, mas buscar também AI Engineer, IoT/edge e mobile em geral.
-- Aceita part-time, freela e contrato curto.
+- Aceita part-time.
 - Base no Brasil.
 
 ## Pacotes planejados
 
 | Pacote | Responsabilidade |
 | --- | --- |
-| harrier_core | Modelo Opportunity (tipo, fonte, moeda, valor, prazo, link, hash), regras de filtro, interface Source |
+| harrier_core | Modelo Opportunity (tipo, fonte, regime de contratação, modelo de trabalho, moeda, valor, prazo, link, hash), regras de filtro, interface Source |
 | harrier_sources | Um conector por fonte |
 | harrier_scoring | Nota com LLM a partir do currículo base e de um YAML de critérios |
 | harrier_store | SQLite (pacote sqlite3) com histórico e status |
@@ -39,7 +40,7 @@ Critérios num YAML versionado; segredos só em variáveis de ambiente.
 
 ## Fontes e fases
 
-Ver o README (tabela de fontes e roadmap). As APIs de job boards (RemoteOK, Remotive, Himalayas) foram listadas sem verificação: confirmar na Fase 1. O PNCP tem API de consultas pública sem cadastro (https://pncp.gov.br/api/consulta). Upwork desligou o RSS; só entra via alerta por email.
+Ver o README (tabela de fontes e roadmap). As APIs de job boards (RemoteOK, Remotive, Himalayas) foram listadas sem verificação: confirmar na Fase 1. O PNCP tem API de consultas pública sem cadastro (https://pncp.gov.br/api/consulta). Upwork desligou o RSS; só entra via alerta por email. Vagas CLT/PJ: boards brasileiros (Gupy, Programathor, Remotar e outros, APIs a confirmar) e alertas do LinkedIn por email.
 
 ## Decisões em aberto
 
@@ -48,6 +49,8 @@ Ver o README (tabela de fontes e roadmap). As APIs de job boards (RemoteOK, Remo
 - Empresas vigiadas no Greenhouse, Lever e Ashby
 - UFs do Sebrae além de Alagoas
 - Valor mínimo por hora ou projeto para freelas
+- Salário mínimo para CLT e valor mínimo mensal para PJ
+- Aceitar híbrido ou presencial em alguma cidade, ou só remoto
 
 ## Primeira tarefa sugerida
 

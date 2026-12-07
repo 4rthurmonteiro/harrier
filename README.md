@@ -3,9 +3,9 @@
 </p>
 
 <h1 align="center">Harrier</h1>
-<p align="center"><code>for gigs, contracts &amp; grants</code></p>
+<p align="center"><code>for jobs, gigs, contracts &amp; grants</code></p>
 
-Harrier runs once a day, collects paid opportunities from many sources and emails you only the ones worth your time, each with a score and a one-line reason. Remote jobs, freelance gigs, consulting calls and public funding grants all go into the same digest.
+Harrier runs once a day, collects paid opportunities from many sources and emails you only the ones worth your time, each with a score and a one-line reason. Good jobs of any contract type (international contractor roles paid in USD or EUR, Brazilian CLT or PJ positions), freelance gigs, consulting calls and public funding grants all go into the same digest.
 
 It is a sibling of [Kestrel](https://github.com/4rthurmonteiro/kestrel): written in Dart, open source and built to run on your own machine.
 
@@ -18,7 +18,7 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 1. **Collect** from sources with an API, an RSS feed or an email alert. No fragile scraping.
 2. **Normalize** everything into one `Opportunity` model.
 3. **Deduplicate** against a local SQLite history, so nothing shows up twice.
-4. **Filter** with fixed rules: remote, paid in USD or EUR, open to your country, deadline still ahead.
+4. **Filter** with fixed rules from your criteria: work model, accepted contract types (contractor, CLT, PJ, freelance), currency and minimum pay, open to your country, deadline still ahead.
 5. **Score** what is left with an LLM, from 0 to 100, against your base resume and criteria.
 6. **Email** a daily digest with at most 10 items. Links in the email mark an item as applied or dismissed.
 
@@ -30,6 +30,7 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 | We Work Remotely | Remote jobs | RSS |
 | Hacker News "Who is hiring" and "Freelancer? Seeking freelancer?" | Jobs and gigs | Algolia API |
 | Greenhouse, Lever, Ashby | Watched companies | Public job board APIs |
+| Gupy, Programathor, Remotar and other Brazilian boards | CLT and PJ jobs | Public API or RSS (to be confirmed) |
 | LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork | Jobs and gigs | Email alerts read through the Gmail API |
 | PNCP (Brazil) | Public tenders | Public query API |
 | Sebrae | Consultant accreditation calls | Calls pages per state |
@@ -40,7 +41,8 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 ### Phase 1: jobs MVP
 - [ ] Melos monorepo, `Opportunity` model, SQLite with deduplication
 - [ ] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
-- [ ] Fixed filter: remote, USD or EUR, open to Brazil or worldwide
+- [ ] Connectors for Brazilian job boards (CLT and PJ)
+- [ ] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
 - [ ] Plain text digest sent through Gmail
 - [ ] Daily cron on a home server
 
