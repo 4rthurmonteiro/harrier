@@ -44,13 +44,21 @@ final _remoteOk = [
   },
 ];
 
-http.Response _json(Object body) =>
-    http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json; charset=utf-8'});
+http.Response _json(Object body, [int status = 200]) =>
+    http.Response(jsonEncode(body), status, headers: {'content-type': 'application/json; charset=utf-8'});
 
-/// Answers every source. [failRemotive] makes Remotive answer 503.
-http.Client _client({bool failRemotive = false}) => MockClient((request) async {
+/// Answers every source and Google. [failRemotive] makes Remotive answer 503,
+/// and [gmail] collects what is sent to Gmail.
+http.Client _client({bool failRemotive = false, List<http.Request>? gmail, bool refuseToken = false}) => MockClient((
+  request,
+) async {
   final url = request.url;
   return switch (url.host) {
+    'oauth2.googleapis.com' => refuseToken ? _json({'error': 'invalid_grant'}, 400) : _json({'access_token': 'access'}),
+    'gmail.googleapis.com' => (() {
+      gmail?.add(request);
+      return _json({'id': 'msg1'});
+    })(),
     'remoteok.com' => _json(_remoteOk),
     'remotive.com' => failRemotive ? http.Response('down', 503) : _json({'jobs': []}),
     'himalayas.app' => _json({'jobs': []}),
@@ -64,14 +72,17 @@ void main() {
   late StringBuffer out;
   late StringBuffer err;
   var failRemotive = false;
+  var refuseToken = false;
+  late List<http.Request> gmail;
+  late Map<String, String> environment;
 
   Future<int> harrier(List<String> args) => HarrierRunner(
     CliContext(
       out: out,
       err: err,
-      environment: {'HARRIER_HOME': home.path},
+      environment: {'HARRIER_HOME': home.path, ...environment},
       workingDirectory: home.path,
-      httpClient: () => _client(failRemotive: failRemotive),
+      httpClient: () => _client(failRemotive: failRemotive, gmail: gmail, refuseToken: refuseToken),
       clock: () => DateTime.utc(2026, 12, 8, 12),
     ),
   ).run(args);
@@ -82,6 +93,9 @@ void main() {
     out = StringBuffer();
     err = StringBuffer();
     failRemotive = false;
+    refuseToken = false;
+    gmail = [];
+    environment = {};
   });
 
   tearDown(() => home.deleteSync(recursive: true));
@@ -202,12 +216,29 @@ void main() {
   });
 
   group('digest', () {
-    test('prints the digest with --dry-run', () async {
+    const gmailEnvironment = {
+      'HARRIER_GMAIL_CLIENT_ID': 'client',
+      'HARRIER_GMAIL_CLIENT_SECRET': 'secret',
+      'HARRIER_GMAIL_REFRESH_TOKEN': 'refresh',
+      'HARRIER_DIGEST_TO': 'me@example.com',
+    };
+
+    String sentMessage() {
+      final raw = (jsonDecode(gmail.single.body) as Map)['raw'] as String;
+      return utf8.decode(base64Url.decode(raw));
+    }
+
+    test('prints the digest with --dry-run, and leaves the items new', () async {
       await harrier(['run']);
       out.clear();
       expect(await harrier(['digest', '--dry-run']), ExitCode.ok);
-      expect(out.toString(), startsWith('Harrier digest for 2026-12-08: 1 opportunity'));
+      expect(out.toString(), startsWith('Subject: Harrier: 1 new opportunity for 2026-12-08'));
+      expect(out.toString(), contains('Harrier digest for 2026-12-08: 1 opportunity'));
       expect(out.toString(), contains('Acme, via Remote OK'));
+      expect(gmail, isEmpty);
+      out.clear();
+      await harrier(['list']);
+      expect(out.toString(), contains('Staff Flutter Engineer'));
     });
 
     test('says so on a day with nothing new', () async {
@@ -215,9 +246,46 @@ void main() {
       expect(out.toString(), contains('Nothing new today'));
     });
 
-    test('does not send yet', () async {
+    test('sends through Gmail and marks the items sent', () async {
+      environment = gmailEnvironment;
+      await harrier(['run']);
+      out.clear();
+
+      expect(await harrier(['digest']), ExitCode.ok);
+      expect(out.toString(), contains('Sent the digest with 1 to me@example.com.'));
+      final message = sentMessage();
+      expect(message, contains('To: me@example.com\r\n'));
+      expect(message, contains('Subject: Harrier: 1 new opportunity for 2026-12-08\r\n'));
+      final body = utf8.decode(base64.decode(message.split('\r\n\r\n').last.replaceAll('\r\n', '')));
+      expect(body, contains('Staff Flutter Engineer'));
+
+      out.clear();
+      await harrier(['list', '-s', 'sent']);
+      expect(out.toString(), contains('Staff Flutter Engineer'));
+
+      gmail.clear();
+      out.clear();
+      expect(await harrier(['digest']), ExitCode.ok);
+      expect(out.toString(), contains('Nothing new today'));
+      expect(gmail, isEmpty);
+    });
+
+    test('names the missing settings, even on a quiet day', () async {
       expect(await harrier(['digest']), ExitCode.failure);
-      expect(err.toString(), contains('--dry-run'));
+      expect(err.toString(), contains('HARRIER_GMAIL_CLIENT_ID'));
+      expect(err.toString(), contains('docs/GMAIL.md'));
+    });
+
+    test('keeps the items new when Google refuses', () async {
+      environment = gmailEnvironment;
+      refuseToken = true;
+      await harrier(['run']);
+
+      expect(await harrier(['digest']), ExitCode.failure);
+      expect(err.toString(), contains('invalid_grant'));
+      out.clear();
+      await harrier(['list']);
+      expect(out.toString(), contains('Staff Flutter Engineer'));
     });
   });
 

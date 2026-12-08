@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:harrier_core/harrier_core.dart';
+import 'package:harrier_digest/harrier_digest.dart';
 import 'package:harrier_sources/harrier_sources.dart';
 import 'package:harrier_store/harrier_store.dart';
 import 'package:http/http.dart' as http;
@@ -55,6 +56,9 @@ final class HarrierRunner extends CommandRunner<int> {
       context.err.writeln(error);
       return ExitCode.failure;
     } on HarrierCliException catch (error) {
+      context.err.writeln(error.message);
+      return ExitCode.failure;
+    } on GmailException catch (error) {
       context.err.writeln(error.message);
       return ExitCode.failure;
     }

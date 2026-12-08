@@ -41,11 +41,11 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 ## Roadmap
 
 ### Phase 1: jobs MVP
-- [ ] Melos monorepo, `Opportunity` model, SQLite with deduplication
+- [x] Melos monorepo, `Opportunity` model, SQLite with deduplication
 - [ ] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
 - [ ] Connectors for Brazilian job boards (CLT and PJ)
-- [ ] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
-- [ ] Plain text digest sent through Gmail
+- [x] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
+- [x] Plain text digest sent through Gmail
 - [ ] Daily cron on a home server
 
 ### Phase 2: scoring and email alerts
@@ -93,10 +93,11 @@ dart run harrier run --only remoteok # just one source
 dart run harrier list                # what is waiting, with short ids
 dart run harrier mark 1a2b3c4d applied
 dart run harrier digest --dry-run    # print today's digest
+dart run harrier digest              # email it through Gmail
 dart run harrier sources             # each source and its last run
 ```
 
-Harrier reads `criteria.yaml` from the current directory, then from `~/.harrier` (or `HARRIER_HOME`). The database lives at `~/.harrier/harrier.db`. Both can be set with `--criteria` and `--db`. Exit code 0 means every source worked, 1 means something failed (the message goes to stderr) and 64 means a usage error, so a cron job can alert on anything other than 0. Sending the digest through Gmail comes with the next release; for now `digest` only prints it.
+Harrier reads `criteria.yaml` from the current directory, then from `~/.harrier` (or `HARRIER_HOME`). The database lives at `~/.harrier/harrier.db`. Both can be set with `--criteria` and `--db`. Exit code 0 means every source worked, 1 means something failed (the message goes to stderr) and 64 means a usage error, so a cron job can alert on anything other than 0. To send the digest, set the Gmail variables described in [docs/GMAIL.md](docs/GMAIL.md).
 
 ## Principles
 

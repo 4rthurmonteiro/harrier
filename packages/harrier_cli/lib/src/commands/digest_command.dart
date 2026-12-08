@@ -3,7 +3,7 @@ import 'package:harrier_store/harrier_store.dart';
 
 import '../runner.dart';
 
-/// `harrier digest`: build the daily digest from the new opportunities.
+/// `harrier digest`: email the best new opportunities, or print them.
 final class DigestCommand extends HarrierCommand {
   DigestCommand() {
     argParser.addFlag('dry-run', negatable: false, help: 'Print the digest instead of sending it.');
@@ -14,14 +14,15 @@ final class DigestCommand extends HarrierCommand {
 
   @override
   String get description =>
-      'Build the digest: at most $digestLimit new opportunities, best first. Nothing is sent on a day with none.\n'
-      'Sending through Gmail is not built yet, so for now only --dry-run works.';
+      'Email the digest through Gmail: at most $digestLimit new opportunities, best first. '
+      'Nothing is sent on a day with none.\n'
+      'Sent items move to the status sent. Gmail settings come from the environment, see docs/GMAIL.md.';
 
   @override
   Future<int> run() async {
-    if (argResults!['dry-run'] != true) {
-      throw HarrierCliException('Sending the digest through Gmail is not built yet. Use --dry-run to print it.');
-    }
+    final dryRun = argResults!['dry-run'] == true;
+    // Read the Gmail settings first, so a broken setup fails even on a quiet day.
+    final settings = dryRun ? null : GmailSettings.fromEnvironment(context.environment);
     final criteria = loadCriteria();
     final names = sourceNames();
     final store = openStore();
@@ -31,7 +32,27 @@ final class DigestCommand extends HarrierCommand {
         context.out.writeln('Nothing new today: no digest.');
         return ExitCode.ok;
       }
-      context.out.writeln(renderPlainDigest(items, date: context.clock(), sourceNames: names));
+      final now = context.clock();
+      final subject = digestSubject(items.length, date: now);
+      final body = renderPlainDigest(items, date: now, sourceNames: names);
+      if (settings == null) {
+        context.out
+          ..writeln('Subject: $subject')
+          ..writeln()
+          ..writeln(body);
+        return ExitCode.ok;
+      }
+
+      final client = context.httpClient();
+      try {
+        await GmailSender(client, settings).send(subject: subject, body: body);
+      } finally {
+        client.close();
+      }
+      for (final item in items) {
+        store.setStatus(item.hash, OpportunityStatus.sent, now: now);
+      }
+      context.out.writeln('Sent the digest with ${items.length} to ${settings.to}.');
       return ExitCode.ok;
     } finally {
       store.close();
