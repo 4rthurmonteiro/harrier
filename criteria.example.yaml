@@ -115,12 +115,16 @@ currencies:
   tender: [BRL]
   grant: [BRL]
 
-# Where the role must be open to.
+# Who the role must be open to: two letter country codes or `worldwide`.
+# BR also matches LATAM, Latin America, South America and Americas.
 countries:
   - BR
   - worldwide
 
 # Minimum pay per contract type. Still an open decision: null means no minimum.
+# CLT and PJ minimums are in BRL, contractor and freelance minimums in USD.
+# Yearly salaries are compared as a twelfth per month. Pay in another currency
+# or period is kept and marked as unknown.
 min_pay:
   freelance_hourly: null
   freelance_project: null

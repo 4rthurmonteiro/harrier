@@ -3,6 +3,7 @@
 /// The other packages build on this one.
 library;
 
+export 'src/criteria.dart';
 export 'src/identity.dart';
 export 'src/opportunity.dart';
 export 'src/source.dart';
