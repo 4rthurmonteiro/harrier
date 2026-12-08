@@ -4,10 +4,12 @@
 # Secrets (Gmail, LLM keys) never go here: use environment variables.
 #
 # Matching: an opportunity is a candidate when its title matches any entry in
-# `titles` OR its description matches any entry in `description_keywords`.
-# Matching is case insensitive. Many AI-native roles keep a generic title
-# ("Senior Software Engineer", "Product Engineer") and only show the profile
-# in the description, so the description keywords matter as much as the titles.
+# `titles`, OR its title names an engineering role (engineer, developer,
+# architect and the like) and its description matches any entry in
+# `description_keywords`. Matching is case insensitive and on whole words.
+# Many AI-native roles keep a generic title ("Senior Software Engineer") and
+# only show the profile in the description, so the description keywords matter
+# as much as the titles.
 
 profile:
   titles:

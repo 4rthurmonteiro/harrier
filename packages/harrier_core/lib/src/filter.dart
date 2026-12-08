@@ -40,7 +40,7 @@ final class FilterVerdict {
 
 /// Fixed rules applied before any scoring, from the [Criteria].
 ///
-/// Rules: profile (title or description keyword), work model, contract type,
+/// Rules: profile (a title, or a description keyword in an engineering role), work model, contract type,
 /// currency, minimum pay, who the role is open to, and deadline.
 final class OpportunityFilter {
   OpportunityFilter(this.criteria, {DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
@@ -77,14 +77,14 @@ final class OpportunityFilter {
       }
     }
     final description = opportunity.description;
-    if (description != null) {
+    if (description != null && _engineeringTitle.hasMatch(opportunity.title)) {
       for (final (index, pattern) in _keywordPatterns.indexed) {
         if (pattern.hasMatch(description)) {
           return RuleResult(rule, RuleOutcome.pass, 'description mentions `${criteria.descriptionKeywords[index]}`');
         }
       }
     }
-    return const RuleResult(rule, RuleOutcome.fail, 'no title or description keyword matches');
+    return const RuleResult(rule, RuleOutcome.fail, 'no title matches, and no keyword in an engineering role');
   }
 
   RuleResult _workModel(Opportunity opportunity) {
@@ -223,6 +223,14 @@ RegExp _wordPattern(String term) {
     unicode: true,
   );
 }
+
+/// Titles of engineering roles. A description keyword only counts in one of
+/// these, so a sales role at an AI-native company does not pass on its keywords.
+final _engineeringTitle = RegExp(
+  r'\b(engineer|engineering|developer|dev|programmer|architect|swe|sde|cto|tech lead|coder|'
+  r'desenvolvedor|desenvolvedora|engenheiro|engenheira|programador|programadora|arquiteto|arquiteta)s?\b',
+  caseSensitive: false,
+);
 
 /// Words in a location that mean the role is open to a criteria country.
 const _countryAliases = {
