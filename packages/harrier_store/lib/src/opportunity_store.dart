@@ -17,7 +17,10 @@ enum OpportunityStatus {
   applied('applied'),
 
   /// Marked as not interesting from the digest.
-  dismissed('dismissed');
+  dismissed('dismissed'),
+
+  /// Collected but dropped by the fixed filter. Never emailed.
+  filtered('filtered');
 
   const OpportunityStatus(this.key);
 
@@ -58,6 +61,32 @@ final class StoredOpportunity {
   final String? scoreReason;
 
   String get hash => opportunity.hash;
+}
+
+/// The result of one fetch of one source.
+final class SourceRun {
+  const SourceRun({
+    required this.source,
+    required this.ranAt,
+    required this.ok,
+    this.fetched = 0,
+    this.added = 0,
+    this.error,
+  });
+
+  /// Source id, like `remoteok`.
+  final String source;
+  final DateTime ranAt;
+  final bool ok;
+
+  /// How many opportunities the source returned.
+  final int fetched;
+
+  /// How many of those were not seen before.
+  final int added;
+
+  /// Why the fetch failed, when it did.
+  final String? error;
 }
 
 /// The local SQLite history of every opportunity seen.
@@ -167,6 +196,16 @@ final class OpportunityStore {
     return rows.isEmpty ? null : _read(rows.single);
   }
 
+  /// Opportunities whose hash starts with [prefix], for short ids typed by people.
+  List<StoredOpportunity> findByPrefix(String prefix) {
+    final cleaned = prefix.trim().toLowerCase();
+    if (!RegExp(r'^[0-9a-f]+$').hasMatch(cleaned)) return const [];
+    return [
+      for (final row in _db.select('SELECT * FROM opportunities WHERE hash LIKE ? ORDER BY hash', ['$cleaned%']))
+        _read(row),
+    ];
+  }
+
   /// Opportunities with [status], oldest first.
   List<StoredOpportunity> withStatus(OpportunityStatus status) => [
     for (final row in _db.select('SELECT * FROM opportunities WHERE status = ? ORDER BY first_seen, hash', [
@@ -192,6 +231,27 @@ final class OpportunityStore {
     _db.execute('UPDATE opportunities SET score = ?, score_reason = ? WHERE hash = ?', [score, reason, hash]);
     return _db.updatedRows == 1;
   }
+
+  /// Saves the result of fetching [source], replacing the previous one.
+  void recordSourceRun(SourceRun run) {
+    _db.execute(
+      'INSERT OR REPLACE INTO source_runs (source, ran_at, ok, fetched, added, error) VALUES (?, ?, ?, ?, ?, ?)',
+      [run.source, _time(run.ranAt), run.ok ? 1 : 0, run.fetched, run.added, run.error],
+    );
+  }
+
+  /// The last fetch of every source that has run, by source id.
+  Map<String, SourceRun> sourceRuns() => {
+    for (final row in _db.select('SELECT * FROM source_runs ORDER BY source'))
+      row['source'] as String: SourceRun(
+        source: row['source'] as String,
+        ranAt: DateTime.parse(row['ran_at'] as String),
+        ok: row['ok'] == 1,
+        fetched: row['fetched'] as int,
+        added: row['added'] as int,
+        error: row['error'] as String?,
+      ),
+  };
 
   /// How many opportunities the history holds.
   int get count => _db.select('SELECT count(*) AS n FROM opportunities').single['n'] as int;
