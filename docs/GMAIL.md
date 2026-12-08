@@ -40,9 +40,9 @@ export HARRIER_GMAIL_CLIENT_SECRET=...
 export HARRIER_GMAIL_REFRESH_TOKEN=...
 export HARRIER_DIGEST_TO=you@example.com
 
-dart run harrier run
-dart run harrier digest --dry-run   # what would be sent
-dart run harrier digest             # send it
+dart run harrier_cli:harrier run
+dart run harrier_cli:harrier digest --dry-run   # what would be sent
+dart run harrier_cli:harrier digest             # send it
 ```
 
 Sent items move to the status `sent`, so they are not emailed again; `harrier list -s sent` shows them. On a day with nothing new, nothing is sent. If Google refuses the credentials, `digest` exits with 1, says why on stderr and keeps the items for the next run.
