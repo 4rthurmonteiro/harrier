@@ -1,4 +1,5 @@
-/// Command line interface for Harrier: `run`, `digest`, `mark` and `sources`.
-///
-/// Not implemented yet. See the Phase 1 issues on GitHub.
+/// Command line interface for Harrier: `run`, `digest`, `list`, `mark` and `sources`.
 library;
+
+export 'src/context.dart';
+export 'src/runner.dart' show ExitCode, HarrierCliException, HarrierRunner;
