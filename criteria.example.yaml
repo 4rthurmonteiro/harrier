@@ -1,0 +1,138 @@
+# Harrier criteria (example)
+#
+# Copy this file to criteria.yaml and adjust it to your profile.
+# Secrets (Gmail, LLM keys) never go here: use environment variables.
+#
+# Matching: an opportunity is a candidate when its title matches any entry in
+# `titles` OR its description matches any entry in `description_keywords`.
+# Matching is case insensitive. Many AI-native roles keep a generic title
+# ("Senior Software Engineer", "Product Engineer") and only show the profile
+# in the description, so the description keywords matter as much as the titles.
+
+profile:
+  titles:
+    flutter_mobile:
+      - Flutter
+      - Dart
+      - Mobile Engineer
+      - Mobile Developer
+      - Mobile Lead
+      - Desenvolvedor Flutter
+      - Desenvolvedor Mobile
+      - Engenheiro Mobile
+
+    # Engineers who ship fast by orchestrating coding agents and reviewing their output.
+    ai_native:
+      - AI-Native Software Engineer
+      - AI-Native Engineer
+      - AI-Native Development Engineer
+      - AI-Native Builder
+      - Agentic Engineer
+      - Agentic AI Engineer
+      - AI Orchestrator
+      - AI-First Engineer
+      - Engenheiro de Software AI-Native
+      - Desenvolvedor AI-First
+
+    # Engineers who build products on top of LLMs (agents, RAG, tool use, evals).
+    ai_engineer:
+      - AI Engineer
+      - Applied AI Engineer
+      - LLM Engineer
+      - AI Product Engineer
+      - Agent Engineer
+      - Engenheiro de IA
+
+    # Engineers embedded with customers to take AI pilots to production.
+    forward_deployed:
+      - Forward Deployed Engineer
+      - Forward-Deployed Engineer
+      - FDE
+      - Solutions Engineer
+      - Deployment Engineer
+      - Customer Engineer
+
+    # Engineers who raise the productivity of a whole team, often with AI tooling.
+    developer_productivity:
+      - Developer Productivity Engineer
+      - AI Enablement Engineer
+      - Developer Experience Engineer
+      - DevEx Engineer
+      - Platform Engineer
+
+    # Startup roles that usually expect an AI-heavy workflow.
+    startup_generalist:
+      - Founding Engineer
+      - Product Engineer
+
+    edge_ai_iot:
+      - Edge AI Engineer
+      - Embedded ML Engineer
+      - IoT Engineer
+      - Embedded Software Engineer
+
+  description_keywords:
+    - AI-native
+    - AI native
+    - AI-first
+    - agentic coding
+    - agentic engineering
+    - coding agents
+    - AI coding agents
+    - subagents
+    - Claude Code
+    - Cursor
+    - Codex
+    - CodeRabbit
+    - AI-assisted development
+    - AI-augmented
+    - orchestrate agents
+    - context engineering
+
+  seniority:
+    - Staff
+    - Lead
+    - Principal
+    - Senior
+
+# remote, hybrid, onsite
+work_model:
+  - remote
+
+# contractor (international), clt, pj, freelance
+contract_types:
+  - contractor
+  - clt
+  - pj
+  - freelance
+
+# Currencies accepted per contract type.
+currencies:
+  contractor: [USD, EUR]
+  freelance: [USD, EUR]
+  clt: [BRL]
+  pj: [BRL, USD, EUR]
+  tender: [BRL]
+  grant: [BRL]
+
+# Where the role must be open to.
+countries:
+  - BR
+  - worldwide
+
+# Minimum pay per contract type. Still an open decision: null means no minimum.
+min_pay:
+  freelance_hourly: null
+  freelance_project: null
+  contractor_monthly: null
+  clt_monthly: null
+  pj_monthly: null
+
+# Items scored below this are not emailed.
+cutoff_score: 60
+
+# Companies watched through their public job boards.
+watched_companies:
+  greenhouse: []
+  lever: []
+  ashby: []

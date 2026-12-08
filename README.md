@@ -1,0 +1,72 @@
+<p align="center">
+  <img src="assets/logo-256.png" alt="Harrier logo" width="160">
+</p>
+
+<h1 align="center">Harrier</h1>
+<p align="center"><code>for jobs, gigs, contracts &amp; grants</code></p>
+
+Harrier runs once a day, collects paid opportunities from many sources and emails you only the ones worth your time, each with a score and a one-line reason. Good jobs of any contract type (international contractor roles paid in USD or EUR, Brazilian CLT or PJ positions), freelance gigs, consulting calls and public funding grants all go into the same digest.
+
+It is a sibling of [Kestrel](https://github.com/4rthurmonteiro/kestrel): written in Dart, open source and built to run on your own machine.
+
+## Why the name
+
+A harrier is a hawk that hunts by gliding low over open fields, scanning the ground until something moves. That is the whole job here: fly over the job boards every day so you don't have to.
+
+## How it works
+
+1. **Collect** from sources with an API, an RSS feed or an email alert. No fragile scraping.
+2. **Normalize** everything into one `Opportunity` model.
+3. **Deduplicate** against a local SQLite history, so nothing shows up twice.
+4. **Filter** with fixed rules from your criteria: work model, accepted contract types (contractor, CLT, PJ, freelance), currency and minimum pay, open to your country, deadline still ahead.
+5. **Score** what is left with an LLM, from 0 to 100, against your base resume and criteria.
+6. **Email** a daily digest with at most 10 items. Links in the email mark an item as applied or dismissed.
+
+## Sources
+
+| Source | Kind | How |
+| --- | --- | --- |
+| RemoteOK, Remotive, Himalayas | Remote jobs | Public JSON (to be confirmed) |
+| We Work Remotely | Remote jobs | RSS |
+| Hacker News "Who is hiring" and "Freelancer? Seeking freelancer?" | Jobs and gigs | Algolia API |
+| Greenhouse, Lever, Ashby | Watched companies | Public job board APIs |
+| Gupy, Programathor, Remotar and other Brazilian boards | CLT and PJ jobs | Public API or RSS (to be confirmed) |
+| LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork | Jobs and gigs | Email alerts read through the Gmail API |
+| PNCP (Brazil) | Public tenders | Public query API |
+| Sebrae | Consultant accreditation calls | Calls pages per state |
+| FAPEAL, CNPq, Finep and others | Funding grants | RSS or page change detection |
+
+## Roadmap
+
+### Phase 1: jobs MVP
+- [ ] Melos monorepo, `Opportunity` model, SQLite with deduplication
+- [ ] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
+- [ ] Connectors for Brazilian job boards (CLT and PJ)
+- [ ] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
+- [ ] Plain text digest sent through Gmail
+- [ ] Daily cron on a home server
+
+### Phase 2: scoring and email alerts
+- [ ] LLM scoring from the base resume
+- [ ] Reader for job alert emails (LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork)
+- [ ] HTML digest with status links
+
+### Phase 3: consulting and grants
+- [ ] PNCP connector filtered by contract subject
+- [ ] Watchers for Sebrae, FAPEAL, CNPq, Finep and city calls
+- [ ] Deadline reminders for grants and tenders
+
+### Phase 4: showcase
+- [ ] Docs on writing a new connector
+- [ ] A tab in the Kestrel desktop app, if it fits
+
+## Principles
+
+- **Free to run.** Public endpoints and your own accounts.
+- **Your data stays with you.** Harrier runs on your machine or your own server.
+- **Quiet by default.** No email on days with nothing above the cutoff.
+- **Dart all the way.**
+
+## License
+
+[MIT](LICENSE)
