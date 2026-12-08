@@ -176,4 +176,42 @@ void main() {
       expect(second.addNew([_job('1'), _job('2')], now: tuesday).map((o) => o.externalId), ['2']);
     });
   });
+
+  group('findByPrefix', () {
+    test('finds by the start of the hash, ignoring case', () {
+      store.addNew([_job('1'), _job('2')], now: monday);
+      final hash = _job('1').hash;
+      expect(store.findByPrefix(hash.substring(0, 8).toUpperCase()).single.hash, hash);
+      expect(store.findByPrefix(''), isEmpty, reason: 'an empty prefix must not match everything');
+    });
+
+    test('rejects text that is not hex', () {
+      store.addNew([_job('1')], now: monday);
+      expect(store.findByPrefix('%'), isEmpty);
+      expect(store.findByPrefix('zz'), isEmpty);
+    });
+  });
+
+  group('source runs', () {
+    test('keeps the last run of each source', () {
+      store.recordSourceRun(SourceRun(source: 'remoteok', ranAt: monday, ok: true, fetched: 100, added: 40));
+      store.recordSourceRun(SourceRun(source: 'remoteok', ranAt: tuesday, ok: true, fetched: 100, added: 3));
+      store.recordSourceRun(
+        SourceRun(source: 'remotive', ranAt: tuesday, ok: false, error: 'remotive.com answered 503'),
+      );
+
+      final runs = store.sourceRuns();
+      expect(runs.keys, ['remoteok', 'remotive']);
+      expect(runs['remoteok']!.ranAt, tuesday);
+      expect(runs['remoteok']!.added, 3);
+      expect(runs['remotive']!.ok, isFalse);
+      expect(runs['remotive']!.error, 'remotive.com answered 503');
+    });
+  });
+
+  test('the filtered status round trips', () {
+    store.addNew([_job('1')], now: monday);
+    store.setStatus(_job('1').hash, OpportunityStatus.filtered);
+    expect(store.withStatus(OpportunityStatus.filtered).single.status, OpportunityStatus.filtered);
+  });
 }

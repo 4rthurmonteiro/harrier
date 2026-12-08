@@ -80,9 +80,23 @@ dart run melos run test
 | `harrier_scoring` | LLM score from the base resume and the criteria file |
 | `harrier_store` | SQLite history with deduplication and status |
 | `harrier_digest` | Digest email sent through the Gmail API |
-| `harrier_cli` | `run`, `digest`, `mark` and `sources` commands |
+| `harrier_cli` | `run`, `digest`, `list`, `mark` and `sources` commands |
 
 Copy `criteria.example.yaml` to `criteria.yaml` and adjust it. Secrets only go in environment variables.
+
+## Usage
+
+```sh
+cd packages/harrier_cli
+dart run harrier run                 # collect, dedupe, filter and store
+dart run harrier run --only remoteok # just one source
+dart run harrier list                # what is waiting, with short ids
+dart run harrier mark 1a2b3c4d applied
+dart run harrier digest --dry-run    # print today's digest
+dart run harrier sources             # each source and its last run
+```
+
+Harrier reads `criteria.yaml` from the current directory, then from `~/.harrier` (or `HARRIER_HOME`). The database lives at `~/.harrier/harrier.db`. Both can be set with `--criteria` and `--db`. Exit code 0 means every source worked, 1 means something failed (the message goes to stderr) and 64 means a usage error, so a cron job can alert on anything other than 0. Sending the digest through Gmail comes with the next release; for now `digest` only prints it.
 
 ## Principles
 

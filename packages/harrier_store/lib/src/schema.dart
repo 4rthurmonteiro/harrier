@@ -34,6 +34,17 @@ const migrations = <String>[
   CREATE INDEX opportunities_status ON opportunities (status);
   CREATE INDEX opportunities_first_seen ON opportunities (first_seen);
   ''',
+  // 1 -> 2: the last fetch of each source, for `harrier sources`.
+  '''
+  CREATE TABLE source_runs (
+    source TEXT PRIMARY KEY,
+    ran_at TEXT NOT NULL,
+    ok INTEGER NOT NULL,
+    fetched INTEGER NOT NULL,
+    added INTEGER NOT NULL,
+    error TEXT
+  ) STRICT;
+  ''',
 ];
 
 /// The schema version this code writes.

@@ -73,6 +73,14 @@ void main() {
       expect(result.reason, contains('Claude Code'));
     });
 
+    test('counts a description keyword only in an engineering role', () {
+      const description = 'Join our AI-native team. We use Claude Code every day.';
+      expect(_outcome(_job(title: 'Account Executive', description: description), 'profile'), RuleOutcome.fail);
+      expect(_outcome(_job(title: 'Head of Campaigns', description: description), 'profile'), RuleOutcome.fail);
+      expect(_outcome(_job(title: 'Backend Developer', description: description), 'profile'), RuleOutcome.pass);
+      expect(_outcome(_job(title: 'Desenvolvedora Full Stack', description: description), 'profile'), RuleOutcome.pass);
+    });
+
     test('fails when nothing matches', () {
       expect(_outcome(_job(title: 'Java Developer', description: 'Spring'), 'profile'), RuleOutcome.fail);
     });
