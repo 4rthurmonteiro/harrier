@@ -26,15 +26,17 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 
 | Source | Kind | How |
 | --- | --- | --- |
-| RemoteOK, Remotive, Himalayas | Remote jobs | Public JSON (to be confirmed) |
+| Remote OK, Remotive, Himalayas | Remote jobs | Public JSON APIs |
 | We Work Remotely | Remote jobs | RSS |
-| Hacker News "Who is hiring" and "Freelancer? Seeking freelancer?" | Jobs and gigs | Algolia API |
+| Hacker News "Who is hiring" and "Freelancer? Seeking freelancer?" | Jobs and gigs | Algolia HN Search API |
 | Greenhouse, Lever, Ashby | Watched companies | Public job board APIs |
 | Gupy, Programathor, Remotar and other Brazilian boards | CLT and PJ jobs | Public API or RSS (to be confirmed) |
 | LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork | Jobs and gigs | Email alerts read through the Gmail API |
 | PNCP (Brazil) | Public tenders | Public query API |
 | Sebrae | Consultant accreditation calls | Calls pages per state |
 | FAPEAL, CNPq, Finep and others | Funding grants | RSS or page change detection |
+
+Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES.md).
 
 ## Roadmap
 

@@ -1,4 +1,12 @@
 /// One connector per opportunity source. Each connector implements `Source` from harrier_core.
 ///
-/// Not implemented yet. See the Phase 1 issues on GitHub.
+/// Connectors only collect and map to `Opportunity`. See docs/SOURCES.md for
+/// each endpoint and its terms of use.
 library;
+
+export 'src/fetch.dart' show SourceException, userAgent;
+export 'src/hacker_news.dart';
+export 'src/himalayas.dart';
+export 'src/remoteok.dart';
+export 'src/remotive.dart';
+export 'src/text.dart' show htmlToText, parseSalaryText;

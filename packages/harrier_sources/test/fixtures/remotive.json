@@ -1,0 +1,56 @@
+{
+ "00-warning": "Remotive main domain moved to remotive.com",
+ "0-legal-notice": "Please link back to the URL found on Remotive AND mention Remotive as a source.",
+ "job-count": 3,
+ "total-job-count": 3,
+ "jobs": [
+  {
+   "id": 2001,
+   "url": "https://remotive.com/remote-jobs/software-development/senior-flutter-developer-2001",
+   "title": "Senior Flutter Developer",
+   "company_name": "Gamma",
+   "company_logo": "https://remotive.com/job/2001/logo",
+   "category": "Software Development",
+   "tags": [
+    "flutter",
+    "dart"
+   ],
+   "job_type": "contract",
+   "publication_date": "2026-12-07T01:10:52",
+   "candidate_required_location": "LATAM",
+   "salary": "$3.5k\u2013$5k/month",
+   "description": "<p>Contract role for a <strong>Flutter</strong> developer.</p>",
+   "company_logo_url": "https://remotive.com/job/2001/logo"
+  },
+  {
+   "id": 2002,
+   "url": "https://remotive.com/remote-jobs/writing/freelance-writer-2002",
+   "title": "Freelance Writer",
+   "company_name": "Delta",
+   "company_logo": "",
+   "category": "Writing",
+   "tags": [],
+   "job_type": "freelance",
+   "publication_date": "2026-12-06T10:00:00",
+   "candidate_required_location": "Worldwide",
+   "salary": "$50-$75 /hour",
+   "description": "<p>Write.</p>",
+   "company_logo_url": ""
+  },
+  {
+   "id": 2003,
+   "url": "https://remotive.com/remote-jobs/customer-service/support-2003",
+   "title": "Support Agent",
+   "company_name": "Epsilon",
+   "company_logo": "",
+   "category": "Customer Service",
+   "tags": [],
+   "job_type": "full_time",
+   "publication_date": "2026-12-05T10:00:00",
+   "candidate_required_location": "USA",
+   "salary": "",
+   "description": "",
+   "company_logo_url": ""
+  }
+ ]
+}

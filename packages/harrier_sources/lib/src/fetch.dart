@@ -1,0 +1,54 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+/// A source could not be read: network error, bad status or unexpected body.
+final class SourceException implements Exception {
+  SourceException(this.source, this.message);
+
+  final String source;
+  final String message;
+
+  @override
+  String toString() => 'Source `$source` failed: $message';
+}
+
+/// Sent with every request, so the services can tell who is calling.
+const userAgent = 'harrier (+https://github.com/4rthurmonteiro/harrier)';
+
+/// Gets [url] and decodes its JSON body.
+Future<Object?> getJson(http.Client client, Uri url, {required String source}) async {
+  final http.Response response;
+  try {
+    response = await client.get(url, headers: {'User-Agent': userAgent, 'Accept': 'application/json'});
+  } on Exception catch (error) {
+    throw SourceException(source, 'request to ${url.host} failed: $error');
+  }
+  if (response.statusCode != 200) {
+    throw SourceException(source, '${url.host} answered ${response.statusCode}');
+  }
+  try {
+    return jsonDecode(utf8.decode(response.bodyBytes));
+  } on FormatException catch (error) {
+    throw SourceException(source, '${url.host} sent a body that is not JSON: ${error.message}');
+  }
+}
+
+/// Reads a JSON value that should be a map, or fails with [source] in the message.
+Map<String, Object?> asMap(Object? value, String source, String what) {
+  if (value is Map<String, Object?>) return value;
+  throw SourceException(source, 'expected $what to be an object');
+}
+
+/// Reads a JSON value that should be a list, or fails with [source] in the message.
+List<Object?> asList(Object? value, String source, String what) {
+  if (value is List<Object?>) return value;
+  throw SourceException(source, 'expected $what to be a list');
+}
+
+/// Text of a JSON value, trimmed, or null when missing or blank.
+String? text(Object? value) {
+  if (value == null) return null;
+  final string = '$value'.trim();
+  return string.isEmpty ? null : string;
+}
