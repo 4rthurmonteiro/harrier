@@ -10,3 +10,4 @@ export 'src/himalayas.dart';
 export 'src/remoteok.dart';
 export 'src/remotive.dart';
 export 'src/text.dart' show htmlToText, parseSalaryText;
+export 'src/we_work_remotely.dart';

@@ -63,6 +63,7 @@ http.Client _client({bool failRemotive = false, List<http.Request>? gmail, bool 
     'remotive.com' => failRemotive ? http.Response('down', 503) : _json({'jobs': []}),
     'himalayas.app' => _json({'jobs': []}),
     'hn.algolia.com' => _json({'hits': []}),
+    'weworkremotely.com' => http.Response('<rss version="2.0"><channel></channel></rss>', 200),
     _ => http.Response('unexpected ${request.url}', 404),
   };
 });
@@ -161,14 +162,17 @@ void main() {
 
   test('sources shows the last run of each source', () async {
     expect(await harrier(['sources']), ExitCode.ok);
-    expect(out.toString(), contains('remoteok     Remote OK    never run'));
+    expect(out.toString(), contains('remoteok        Remote OK         never run'));
 
     failRemotive = true;
     await harrier(['run']);
     out.clear();
     await harrier(['sources']);
-    expect(out.toString(), contains('remoteok     Remote OK    ok at 2026-12-08T12:00:00.000Z: 2 fetched, 2 new'));
-    expect(out.toString(), contains('remotive     Remotive     failed at 2026-12-08T12:00:00.000Z'));
+    expect(
+      out.toString(),
+      contains('remoteok        Remote OK         ok at 2026-12-08T12:00:00.000Z: 2 fetched, 2 new'),
+    );
+    expect(out.toString(), contains('remotive        Remotive          failed at 2026-12-08T12:00:00.000Z'));
   });
 
   group('list and mark', () {

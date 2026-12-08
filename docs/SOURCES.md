@@ -33,6 +33,17 @@ dart run tool/live_check.dart
 - **Fields used:** `guid`, `title`, `companyName`, `applicationLink`, `description` (HTML), `employmentType`, `locationRestrictions` (empty means worldwide), `minSalary`, `maxSalary`, `currency`, `salaryPeriod`, `pubDate` and `expiryDate` (Unix seconds).
 - **Terms (himalayas.app/api):** use `applicationLink` unchanged for every apply link, show Himalayas as the source, show the jobs only on sites and apps you run, do not pass them on to other job boards, and remove jobs once they expire.
 
+## We Work Remotely
+
+- **Endpoints:** public RSS feeds, no key.
+  - `GET https://weworkremotely.com/remote-jobs.rss`: the latest 100 jobs in every category, about 4 days' worth.
+  - `GET https://weworkremotely.com/categories/remote-<category>-jobs.rss` for `full-stack-programming`, `back-end-programming`, `front-end-programming` and `devops-sysadmin`. These go further back; the full-stack feed held jobs from 2024.
+  - `/categories/remote-programming-jobs.rss` was skipped: on 2026-12-08 it had 25 jobs, none newer than 2026-11-18, all also in the other feeds.
+- **Returns:** RSS 2.0. Each `item` has `title` as `Company: Role`, `region` (like `Anywhere in the World`, `USA Only`, `Latin America Only`), `country`, `state`, `category`, `type` (`Full-Time` or `Contract`), `description` (HTML), `pubDate` (RFC 822), `expires_at`, `guid` (the job page) and `link` (the same page with UTM parameters).
+- **How it is read:** jobs from every feed are deduplicated on the slug in `guid`, and jobs published more than 14 days ago are skipped. `Contract` maps to contractor; `Full-Time` says nothing about the contract, so it stays unknown. The region becomes the location. The region is what the company picked on WWR and is sometimes looser than the description, like `Anywhere in the World` for a role that says Canada.
+- **Volume:** on 2026-12-08 the five feeds held 756 distinct jobs from the last 30 days, 133 from the last two days. With the example criteria about one in eight passed the filter, most on description keywords.
+- **Terms:** robots.txt allows everything but account pages. The site's HTML pages, the terms included, answered 403 to an automated client, so no terms were read; the feeds themselves answer normally. Links go to the job page on We Work Remotely, without the UTM parameters.
+
 ## Hacker News
 
 - **Endpoints:** the Algolia HN Search API, no key.
