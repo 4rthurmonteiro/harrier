@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss">
+  <channel>
+    <title>We Work Remotely: Full-Stack Programming Jobs</title>
+    <item>
+      <title>Acme: Staff Flutter Engineer</title>
+      <region>Anywhere in the World</region>
+      <category>Front-End Programming</category>
+      <type>Full-Time</type>
+      <description>Seen in two feeds.</description>
+      <pubDate>Tue, 08 Dec 2026 21:09:52 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/acme-staff-flutter-engineer</guid>
+    </item>
+    <item>
+      <title>Mobile Developer</title>
+      <region>USA Only</region>
+      <category>Full-Stack Programming</category>
+      <type>Full-Time</type>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/mobile-developer</guid>
+    </item>
+    <item>
+      <title>Gamma: Old Full Stack Developer</title>
+      <region>Anywhere in the World</region>
+      <type>Full-Time</type>
+      <pubDate>Mon, 13 May 2024 08:00:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/gamma-old-full-stack-developer</guid>
+    </item>
+  </channel>
+</rss>

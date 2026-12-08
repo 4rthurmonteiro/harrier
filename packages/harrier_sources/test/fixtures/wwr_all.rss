@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss">
+  <channel>
+    <title>We Work Remotely: Remote jobs in design, programming, marketing and more</title>
+    <link>https://weworkremotely.com/remote-jobs.rss</link>
+    <item>
+      <media:content url="https://example.com/logo.gif" type="image/png"/>
+      <title>Acme: Staff Flutter Engineer</title>
+      <region>Anywhere in the World</region>
+      <country></country>
+      <state></state>
+      <skills></skills>
+      <category>Front-End Programming</category>
+      <type>Full-Time</type>
+      <description>&lt;p&gt;&lt;strong&gt;Headquarters:&lt;/strong&gt; Remote&lt;/p&gt;&lt;p&gt;We build apps with Flutter &amp;amp; Dart.&lt;/p&gt;</description>
+      <pubDate>Tue, 08 Dec 2026 21:09:52 +0000</pubDate>
+      <expires_at>Thu, 07 Jan 2027 21:09:52 +0000</expires_at>
+      <guid>https://weworkremotely.com/remote-jobs/acme-staff-flutter-engineer</guid>
+      <link>https://weworkremotely.com/remote-jobs/acme-staff-flutter-engineer?utm_source=rss&amp;utm_medium=feed</link>
+    </item>
+    <item>
+      <title>Beta &amp; Co: AI Engineer: Agents</title>
+      <region>Latin America Only</region>
+      <country>Brazil</country>
+      <category>Back-End Programming</category>
+      <type>Contract</type>
+      <description>&lt;p&gt;Build agents.&lt;/p&gt;</description>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 -0300</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/beta-co-ai-engineer-agents</guid>
+      <link>https://weworkremotely.com/remote-jobs/beta-co-ai-engineer-agents?utm_source=rss</link>
+    </item>
+    <item>
+      <title>No guid here</title>
+      <region>Anywhere in the World</region>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

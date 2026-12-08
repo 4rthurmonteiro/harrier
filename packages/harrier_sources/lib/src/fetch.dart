@@ -18,9 +18,19 @@ const userAgent = 'harrier (+https://github.com/4rthurmonteiro/harrier)';
 
 /// Gets [url] and decodes its JSON body.
 Future<Object?> getJson(http.Client client, Uri url, {required String source}) async {
+  final body = await getText(client, url, source: source, accept: 'application/json');
+  try {
+    return jsonDecode(body);
+  } on FormatException catch (error) {
+    throw SourceException(source, '${url.host} sent a body that is not JSON: ${error.message}');
+  }
+}
+
+/// Gets [url] and decodes its body as UTF-8.
+Future<String> getText(http.Client client, Uri url, {required String source, String accept = '*/*'}) async {
   final http.Response response;
   try {
-    response = await client.get(url, headers: {'User-Agent': userAgent, 'Accept': 'application/json'});
+    response = await client.get(url, headers: {'User-Agent': userAgent, 'Accept': accept});
   } on Exception catch (error) {
     throw SourceException(source, 'request to ${url.host} failed: $error');
   }
@@ -28,9 +38,9 @@ Future<Object?> getJson(http.Client client, Uri url, {required String source}) a
     throw SourceException(source, '${url.host} answered ${response.statusCode}');
   }
   try {
-    return jsonDecode(utf8.decode(response.bodyBytes));
+    return utf8.decode(response.bodyBytes);
   } on FormatException catch (error) {
-    throw SourceException(source, '${url.host} sent a body that is not JSON: ${error.message}');
+    throw SourceException(source, '${url.host} sent a body that is not UTF-8: ${error.message}');
   }
 }
 

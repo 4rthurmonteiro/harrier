@@ -16,6 +16,7 @@ Future<void> main() async {
     RemoteOkSource(client: client),
     RemotiveSource(client: client),
     HimalayasSource(client: client),
+    WeWorkRemotelySource(client: client),
     HackerNewsSource(client: client),
   ]) {
     final sw = Stopwatch()..start();
