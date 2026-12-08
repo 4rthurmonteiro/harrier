@@ -13,14 +13,17 @@ final class SourcesCommand extends HarrierCommand {
     final store = openStore();
     try {
       final runs = store.sourceRuns();
-      for (final MapEntry(key: id, value: name) in sourceNames().entries) {
+      final names = sourceNames();
+      final idWidth = names.keys.fold(0, (width, id) => id.length > width ? id.length : width);
+      final nameWidth = names.values.fold(0, (width, name) => name.length > width ? name.length : width);
+      for (final MapEntry(key: id, value: name) in names.entries) {
         final run = runs[id];
         final last = switch (run) {
           null => 'never run',
           _ when run.ok => 'ok at ${run.ranAt.toUtc().toIso8601String()}: ${run.fetched} fetched, ${run.added} new',
           _ => 'failed at ${run.ranAt.toUtc().toIso8601String()}: ${run.error}',
         };
-        context.out.writeln('${id.padRight(12)} ${name.padRight(12)} $last');
+        context.out.writeln('${id.padRight(idWidth)}  ${name.padRight(nameWidth)}  $last');
       }
       return ExitCode.ok;
     } finally {

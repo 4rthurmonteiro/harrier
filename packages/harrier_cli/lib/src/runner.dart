@@ -104,6 +104,7 @@ abstract class HarrierCommand extends Command<int> {
     RemoteOkSource(client: client),
     RemotiveSource(client: client),
     HimalayasSource(client: client, country: country, clock: context.clock),
+    WeWorkRemotelySource(client: client, clock: context.clock),
     HackerNewsSource(client: client, clock: context.clock),
   ];
 
