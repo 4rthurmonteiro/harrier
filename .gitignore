@@ -1,0 +1,15 @@
+.dart_tool/
+build/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+coverage/
+
+# Local data and config
+criteria.yaml
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*

@@ -60,6 +60,28 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 - [ ] Docs on writing a new connector
 - [ ] A tab in the Kestrel desktop app, if it fits
 
+## Development
+
+Harrier is a Dart [pub workspace](https://dart.dev/tools/pub/workspaces) with [Melos](https://melos.invertase.dev) scripts. You need Dart 3.14 or later.
+
+```sh
+dart pub get
+dart run melos run analyze
+dart run melos run format:check
+dart run melos run test
+```
+
+| Package | Responsibility |
+| --- | --- |
+| `harrier_core` | `Opportunity` model, hashing, filter rules and the `Source` interface |
+| `harrier_sources` | One connector per source |
+| `harrier_scoring` | LLM score from the base resume and the criteria file |
+| `harrier_store` | SQLite history with deduplication and status |
+| `harrier_digest` | Digest email sent through the Gmail API |
+| `harrier_cli` | `run`, `digest`, `mark` and `sources` commands |
+
+Copy `criteria.example.yaml` to `criteria.yaml` and adjust it. Secrets only go in environment variables.
+
 ## Principles
 
 - **Free to run.** Public endpoints and your own accounts.
