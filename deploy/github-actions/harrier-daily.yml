@@ -1,0 +1,70 @@
+# Plan B: run Harrier on GitHub Actions instead of your own machine.
+#
+# Copy this file to .github/workflows/ in a PRIVATE repository (a private fork
+# or copy of Harrier): logs of public repositories are public. See
+# docs/DEPLOY.md for the secrets it needs.
+name: Harrier daily
+
+on:
+  schedule:
+    # 10:30 UTC every day. Cron here is always UTC, and GitHub may start
+    # scheduled runs late when it is busy.
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: harrier-daily
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HARRIER_HOME: ${{ github.workspace }}/.harrier
+      HARRIER_GMAIL_CLIENT_ID: ${{ secrets.HARRIER_GMAIL_CLIENT_ID }}
+      HARRIER_GMAIL_CLIENT_SECRET: ${{ secrets.HARRIER_GMAIL_CLIENT_SECRET }}
+      HARRIER_GMAIL_REFRESH_TOKEN: ${{ secrets.HARRIER_GMAIL_REFRESH_TOKEN }}
+      HARRIER_DIGEST_TO: ${{ secrets.HARRIER_DIGEST_TO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+
+      # The history database lives in the Actions cache between runs, so items
+      # already seen are not sent again. A cache unused for 7 days is dropped.
+      - name: Restore history
+        uses: actions/cache/restore@v4
+        with:
+          path: .harrier/harrier.db
+          key: harrier-db-${{ github.run_id }}
+          restore-keys: harrier-db-
+
+      - name: Write criteria
+        run: |
+          mkdir -p "$HARRIER_HOME"
+          printf '%s\n' "$CRITERIA" > "$HARRIER_HOME/criteria.yaml"
+        env:
+          CRITERIA: ${{ secrets.HARRIER_CRITERIA }}
+
+      # The digest still goes out when a source failed; the job fails at the
+      # end, and GitHub emails you about failed scheduled runs.
+      - name: Collect
+        id: collect
+        continue-on-error: true
+        run: dart run harrier_cli:harrier run
+
+      - name: Send the digest
+        run: dart run harrier_cli:harrier digest
+
+      - name: Save history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .harrier/harrier.db
+          key: harrier-db-${{ github.run_id }}
+
+      - name: Fail when a source failed
+        if: steps.collect.outcome == 'failure'
+        run: exit 1

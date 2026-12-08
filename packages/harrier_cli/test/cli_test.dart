@@ -293,6 +293,55 @@ void main() {
     });
   });
 
+  group('notify', () {
+    const gmailEnvironment = {
+      'HARRIER_GMAIL_CLIENT_ID': 'client',
+      'HARRIER_GMAIL_CLIENT_SECRET': 'secret',
+      'HARRIER_GMAIL_REFRESH_TOKEN': 'refresh',
+      'HARRIER_DIGEST_TO': 'me@example.com',
+    };
+
+    String sentMessage() {
+      final raw = (jsonDecode(gmail.single.body) as Map)['raw'] as String;
+      return utf8.decode(base64Url.decode(raw));
+    }
+
+    String sentBody() => utf8.decode(base64.decode(sentMessage().split('\r\n\r\n').last.replaceAll('\r\n', '')));
+
+    test('emails a file, with the default subject', () async {
+      environment = gmailEnvironment;
+      File(p.join(home.path, 'tail.log')).writeAsStringSync('failed Remotive: 503');
+
+      expect(await harrier(['notify', '--file', 'tail.log']), ExitCode.ok);
+      expect(sentMessage(), contains('Subject: Harrier: the daily run failed\r\n'));
+      expect(sentBody(), 'failed Remotive: 503');
+      expect(out.toString(), contains('to me@example.com'));
+    });
+
+    test('emails a message with its own subject', () async {
+      environment = gmailEnvironment;
+      expect(await harrier(['notify', '-s', 'Hello', '-m', 'Testing']), ExitCode.ok);
+      expect(sentMessage(), contains('Subject: Hello\r\n'));
+      expect(sentBody(), 'Testing');
+    });
+
+    test('needs exactly one of --message and --file', () async {
+      environment = gmailEnvironment;
+      expect(await harrier(['notify']), ExitCode.usage);
+      expect(await harrier(['notify', '-m', 'a', '-f', 'b']), ExitCode.usage);
+      expect(gmail, isEmpty);
+    });
+
+    test('explains a missing file or missing settings', () async {
+      environment = gmailEnvironment;
+      expect(await harrier(['notify', '-f', 'nope.log']), ExitCode.failure);
+      expect(err.toString(), contains('Cannot read'));
+      environment = {};
+      expect(await harrier(['notify', '-m', 'x']), ExitCode.failure);
+      expect(err.toString(), contains('HARRIER_GMAIL_CLIENT_ID'));
+    });
+  });
+
   test('an unknown command is a usage error', () async {
     expect(await harrier(['fly']), ExitCode.usage);
   });
