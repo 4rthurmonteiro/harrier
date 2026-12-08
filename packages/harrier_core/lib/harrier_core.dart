@@ -1,0 +1,8 @@
+/// Core library for Harrier: the Opportunity model, filter rules and the Source interface.
+///
+/// The other packages build on this one.
+library;
+
+export 'src/identity.dart';
+export 'src/opportunity.dart';
+export 'src/source.dart';

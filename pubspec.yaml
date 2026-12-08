@@ -1,0 +1,36 @@
+name: harrier_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/harrier_core
+  - packages/harrier_sources
+  - packages/harrier_scoring
+  - packages/harrier_store
+  - packages/harrier_digest
+  - packages/harrier_cli
+
+dev_dependencies:
+  lints: ^6.1.0
+  melos: ^8.10.2
+
+melos:
+  scripts:
+    analyze:
+      description: Analyze every package, failing on infos.
+      run: dart analyze --fatal-infos
+    format:
+      description: Format every package.
+      run: dart format packages
+    format:check:
+      description: Fail if any file is not formatted.
+      run: dart format --output=none --set-exit-if-changed packages
+    test:
+      description: Run the tests of every package that has them.
+      exec:
+        command: dart test
+        concurrency: 1
+      packageFilters:
+        dirExists: test
