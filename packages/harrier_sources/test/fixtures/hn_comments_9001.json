@@ -1,0 +1,55 @@
+{
+ "nbHits": 4,
+ "nbPages": 1,
+ "hitsPerPage": 1000,
+ "hits": [
+  {
+   "_tags": [
+    "comment"
+   ],
+   "author": "a",
+   "comment_text": "Acme | Senior Flutter Engineer | REMOTE (Worldwide) | Full-time | $150K - $190K<p>We build a mobile app.&#x2F;Apply at <a href=\"https:&#x2F;&#x2F;acme.example&#x2F;jobs\">acme.example</a></p>",
+   "created_at": "2026-12-02T10:00:00Z",
+   "created_at_i": 1796205600,
+   "objectID": "9101",
+   "parent_id": 9001,
+   "story_id": 9001
+  },
+  {
+   "_tags": [
+    "comment"
+   ],
+   "author": "b",
+   "comment_text": "Beta | Backend Engineer | ONSITE in Berlin | Contract<p>Go and Postgres.</p>",
+   "created_at": "2026-12-03T10:00:00Z",
+   "created_at_i": 1796292000,
+   "objectID": "9102",
+   "parent_id": 9001,
+   "story_id": 9001
+  },
+  {
+   "_tags": [
+    "comment"
+   ],
+   "author": "c",
+   "comment_text": "Is this role open to Canada?",
+   "created_at": "2026-12-03T11:00:00Z",
+   "created_at_i": 1796295600,
+   "objectID": "9103",
+   "parent_id": 9101,
+   "story_id": 9001
+  },
+  {
+   "_tags": [
+    "comment"
+   ],
+   "author": "d",
+   "comment_text": "Gamma | Design Engineer | Hybrid (NYC) | Full-time",
+   "created_at": "2026-12-04T10:00:00Z",
+   "created_at_i": 1796378400,
+   "objectID": "9104",
+   "parent_id": 9001,
+   "story_id": 9001
+  }
+ ]
+}

@@ -218,7 +218,7 @@ countries: [BR]
     });
 
     test('fails a role limited to another region', () {
-      for (final location in ['US only', 'Remote (United States)', 'Europe', 'UK or EU']) {
+      for (final location in ['US only', 'Remote (United States)', 'Europe', 'UK or EU', 'Oceania', 'Israel']) {
         expect(_outcome(_job(location: location), 'open_to'), RuleOutcome.fail, reason: location);
       }
     });

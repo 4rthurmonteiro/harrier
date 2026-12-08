@@ -1,0 +1,50 @@
+[
+ {
+  "last_updated": 1796757620,
+  "legal": "API Terms of Service: Please link back to the URL on Remote OK and mention Remote OK as a source."
+ },
+ {
+  "slug": "remote-staff-flutter-engineer-acme-1001",
+  "id": "1001",
+  "epoch": 1796674808,
+  "date": "2026-12-07T20:20:08+00:00",
+  "company": "Acme",
+  "company_logo": "",
+  "position": "Staff Flutter Engineer",
+  "tags": [
+   "flutter",
+   "dart",
+   "mobile"
+  ],
+  "description": "<p><b>About Acme</b></p><p>We build apps with Flutter &amp; Dart.</p><ul><li>Remote</li><li>Async</li></ul>",
+  "location": "Worldwide",
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-flutter-engineer-acme-1001",
+  "original": true,
+  "verified": true,
+  "salary_min": 120000,
+  "salary_max": 160000,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-staff-flutter-engineer-acme-1001"
+ },
+ {
+  "slug": "remote-sales-lead-beta-1002",
+  "id": "1002",
+  "epoch": 1796600000,
+  "date": "2026-12-06T23:33:20+00:00",
+  "company": "Beta",
+  "company_logo": "",
+  "position": "Sales Lead &amp; Partnerships",
+  "tags": [
+   "sales"
+  ],
+  "description": "",
+  "location": "",
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-sales-lead-beta-1002",
+  "original": true,
+  "verified": false,
+  "salary_min": 0,
+  "salary_max": 0,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-sales-lead-beta-1002"
+ }
+]

@@ -1,0 +1,69 @@
+{
+ "comments": "",
+ "updatedAt": 1796731200,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 4,
+ "jobs": [
+  {
+   "title": "Platform Engineer",
+   "excerpt": "Short excerpt.",
+   "companyName": "Company 3",
+   "companySlug": "company-3",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -3
+   ],
+   "categories": [
+    "Mobile-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Job 3</p>",
+   "pubDate": 1796620000,
+   "expiryDate": 1801804000,
+   "applicationLink": "https://himalayas.app/companies/company-3/jobs/job-3?utm_source=api",
+   "guid": "https://himalayas.app/companies/company-3/jobs/job-3"
+  },
+  {
+   "title": "Too Old Engineer",
+   "excerpt": "Short excerpt.",
+   "companyName": "Company 4",
+   "companySlug": "company-4",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -3
+   ],
+   "categories": [
+    "Mobile-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Job 4</p>",
+   "pubDate": 1796500000,
+   "expiryDate": 1801684000,
+   "applicationLink": "https://himalayas.app/companies/company-4/jobs/job-4?utm_source=api",
+   "guid": "https://himalayas.app/companies/company-4/jobs/job-4"
+  }
+ ]
+}

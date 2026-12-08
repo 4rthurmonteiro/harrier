@@ -1,0 +1,102 @@
+{
+ "comments": "Search results come 20 to a page.",
+ "updatedAt": 1796731200,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 4,
+ "jobs": [
+  {
+   "title": "AI-Native Software Engineer",
+   "excerpt": "Short excerpt.",
+   "companyName": "Company 1",
+   "companySlug": "company-1",
+   "companyLogo": "",
+   "employmentType": "Contractor",
+   "minSalary": 90000,
+   "maxSalary": 120000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "usd",
+   "locationRestrictions": [
+    "Brazil",
+    "Argentina"
+   ],
+   "timezoneRestrictions": [
+    -3
+   ],
+   "categories": [
+    "Mobile-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Job 1</p>",
+   "pubDate": 1796727600,
+   "expiryDate": 1801911600,
+   "applicationLink": "https://himalayas.app/companies/company-1/jobs/job-1?utm_source=api",
+   "guid": "https://himalayas.app/companies/company-1/jobs/job-1"
+  },
+  {
+   "title": "Mobile Engineer (Flutter)",
+   "excerpt": "Short excerpt.",
+   "companyName": "Company 2",
+   "companySlug": "company-2",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": 80,
+   "maxSalary": 80,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -3
+   ],
+   "categories": [
+    "Mobile-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Job 2</p>",
+   "pubDate": 1796700000,
+   "expiryDate": 1801884000,
+   "applicationLink": "https://himalayas.app/companies/company-2/jobs/job-2?utm_source=api",
+   "guid": "https://himalayas.app/companies/company-2/jobs/job-2"
+  },
+  {
+   "title": "AI-Native Software Engineer",
+   "excerpt": "Short excerpt.",
+   "companyName": "Company 1",
+   "companySlug": "company-1",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -3
+   ],
+   "categories": [
+    "Mobile-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Job 1</p>",
+   "pubDate": 1796727600,
+   "expiryDate": 1801911600,
+   "applicationLink": "https://himalayas.app/companies/company-1/jobs/job-1?utm_source=api",
+   "guid": "https://himalayas.app/companies/company-1/jobs/job-1"
+  }
+ ]
+}
