@@ -1,6 +1,5 @@
-/// Builds the daily digest email and sends it through the Gmail API.
-///
-/// For now it builds the plain text digest; sending through Gmail comes next.
+/// Builds the daily digest and sends it through the Gmail API.
 library;
 
+export 'src/gmail.dart';
 export 'src/plain_digest.dart';

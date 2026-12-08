@@ -30,6 +30,10 @@ List<StoredOpportunity> selectForDigest(
 /// Short id shown next to each item, enough for `harrier mark`.
 String shortId(String hash) => hash.substring(0, 8);
 
+/// The email subject for a digest of [count] items.
+String digestSubject(int count, {required DateTime date}) =>
+    'Harrier: $count new ${count == 1 ? 'opportunity' : 'opportunities'} for ${_day(date)}';
+
 /// The digest as plain text, one block per item.
 ///
 /// [sourceNames] maps source ids to the names shown, like `remoteok` to
