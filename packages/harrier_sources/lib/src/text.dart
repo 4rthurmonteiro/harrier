@@ -60,6 +60,8 @@ const _currencySymbols = {
 ///
 /// Without a period, amounts of 10,000 or more are taken as yearly salaries,
 /// the usual way they are written in job posts; smaller ones stay unknown.
+/// Amounts in BRL are the exception: Brazilian salaries are quoted per month,
+/// so without a period they are monthly.
 Pay? parseSalaryText(String? input) {
   if (input == null) return null;
   final match = RegExp(r'(US\$|R\$|\$|€|USD|EUR|BRL)\s?(\d[\d.,]*)\s*([kK])?').firstMatch(input);
@@ -88,7 +90,11 @@ Pay? parseSalaryText(String? input) {
 
   final period = _period(input);
   final high = second ?? low;
-  final resolved = period == PayPeriod.unknown && high >= 10000 ? PayPeriod.year : period;
+  final resolved = switch (period) {
+    PayPeriod.unknown when currency == 'BRL' && high >= 1000 => PayPeriod.month,
+    PayPeriod.unknown when currency != 'BRL' && high >= 10000 => PayPeriod.year,
+    _ => period,
+  };
   return Pay(currency: currency, min: low, max: high, period: resolved);
 }
 
@@ -112,7 +118,7 @@ PayPeriod _period(String input) {
   if (RegExp(r'/\s*h(ou)?r|per hour|hourly|an hour|/\s*hora|por hora').hasMatch(lower)) return PayPeriod.hour;
   if (RegExp(r'/\s*day|per day|daily').hasMatch(lower)) return PayPeriod.day;
   if (RegExp(r'/\s*mo(nth)?|per month|monthly|/\s*mês|por mês|mensal').hasMatch(lower)) return PayPeriod.month;
-  if (RegExp(r'/\s*y(ea)?r|per year|annual|yearly|/\s*ano|anual').hasMatch(lower)) return PayPeriod.year;
+  if (RegExp(r'/\s*y(ea)?r|per year|annual|yearly|/\s*ano|por ano|ao ano|anual').hasMatch(lower)) return PayPeriod.year;
   if (RegExp(r'per project|fixed price|/\s*project').hasMatch(lower)) return PayPeriod.project;
   return PayPeriod.unknown;
 }

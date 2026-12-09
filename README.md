@@ -30,7 +30,7 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 | We Work Remotely | Remote jobs | RSS |
 | Hacker News "Who is hiring" and "Freelancer? Seeking freelancer?" | Jobs and gigs | Algolia HN Search API |
 | Greenhouse, Lever, Ashby | Watched companies | Public job board APIs |
-| Gupy, Programathor, Remotar and other Brazilian boards | CLT and PJ jobs | Public API or RSS (to be confirmed) |
+| Brazilian job boards on GitHub (backend-br, frontendbr, react-brasil, androiddevbr) | CLT, PJ and freelance jobs | GitHub issues API |
 | LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork | Jobs and gigs | Email alerts read through the Gmail API |
 | PNCP (Brazil) | Public tenders | Public query API |
 | Sebrae | Consultant accreditation calls | Calls pages per state |
@@ -43,7 +43,7 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 ### Phase 1: jobs MVP
 - [x] Melos monorepo, `Opportunity` model, SQLite with deduplication
 - [ ] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
-- [ ] Connectors for Brazilian job boards (CLT and PJ)
+- [x] Connectors for Brazilian job boards (CLT and PJ)
 - [x] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
 - [x] Plain text digest sent through Gmail
 - [x] Daily cron on a home server

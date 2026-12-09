@@ -108,6 +108,7 @@ abstract class HarrierCommand extends Command<int> {
     HimalayasSource(client: client, country: country, clock: context.clock),
     WeWorkRemotelySource(client: client, clock: context.clock),
     HackerNewsSource(client: client, clock: context.clock),
+    GitHubJobsSource(client: client, token: context.environment['HARRIER_GITHUB_TOKEN'], clock: context.clock),
   ];
 
   /// The first country in the criteria, `worldwide` aside.

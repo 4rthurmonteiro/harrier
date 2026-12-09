@@ -1,0 +1,79 @@
+[
+ {
+  "number": 3043,
+  "title": "[Remoto] Pessoa Desenvolvedora Full-Stack Sênior (React) na Magic Hour",
+  "html_url": "https://github.com/react-brasil/vagas/issues/3043",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "⚖ A-Combinar",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "⚖ Freela",
+    "color": "ededed"
+   },
+   {
+    "id": 2,
+    "name": "🏢 Remoto",
+    "color": "ededed"
+   },
+   {
+    "id": 3,
+    "name": "👴 Senior",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-11-24T09:00:00Z",
+  "updated_at": "2026-11-24T09:00:00Z",
+  "body": null
+ },
+ {
+  "number": 3038,
+  "title": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+  "html_url": "https://github.com/react-brasil/vagas/issues/3038",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "⚖ CLT",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "👦 Junior",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-11-20T09:00:00Z",
+  "updated_at": "2026-11-20T09:00:00Z",
+  "body": "**Regime:** CLT"
+ },
+ {
+  "number": 2000,
+  "title": "ATENÇÃO: Leia nossas regras",
+  "html_url": "https://github.com/react-brasil/vagas/issues/2000",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "⚠ Avisos",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-11-19T09:00:00Z",
+  "updated_at": "2026-11-19T09:00:00Z",
+  "body": "Regras."
+ }
+]

@@ -52,6 +52,13 @@ void main() {
       );
     });
 
+    test('reads reais without a period as monthly', () {
+      expect(parse(r'R$ 12.000'), const Pay(currency: 'BRL', min: 12000, max: 12000, period: PayPeriod.month));
+      expect(parse(r'R$ 8.000 - R$ 10.000')?.period, PayPeriod.month);
+      expect(parse(r'R$ 150.000 por ano')?.period, PayPeriod.year);
+      expect(parse(r'R$ 500')?.period, PayPeriod.unknown);
+    });
+
     test('leaves small amounts without a period as unknown', () {
       expect(parse(r'$500')?.period, PayPeriod.unknown);
     });

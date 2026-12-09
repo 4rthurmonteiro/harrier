@@ -18,6 +18,7 @@ Future<void> main() async {
     HimalayasSource(client: client),
     WeWorkRemotelySource(client: client),
     HackerNewsSource(client: client),
+    GitHubJobsSource(client: client, token: Platform.environment['HARRIER_GITHUB_TOKEN']),
   ]) {
     final sw = Stopwatch()..start();
     final all = await source.fetch();
