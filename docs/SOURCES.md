@@ -52,3 +52,30 @@ dart run tool/live_check.dart
 - **Threads read:** the newest "Ask HN: Who is hiring?" and the newest "Ask HN: Freelancer? Seeking freelancer?", if posted in the last 45 days. "Who wants to be hired?" is skipped. The freelancer thread was last posted in October 2025, so for now only the hiring thread comes in; if it comes back, it is picked up again.
 - **How a post is read:** posts follow the convention `Company | Role | Location | Type | Pay`. The first line becomes the title, the first part the company, the part that says REMOTE, ONSITE or hybrid the location, and the pay is read from the text when written like `$150K - $190K`. In the freelancer thread only posts with SEEKING FREELANCER are kept; SEEKING WORK posts are people offering work.
 - **Terms:** the HN API is public. Links go to the post on news.ycombinator.com.
+
+## Brazilian job boards on GitHub
+
+- **Endpoint:** `GET https://api.github.com/repos/<owner>/<repo>/issues?state=open&sort=created&direction=desc&per_page=100`, the official GitHub REST API. No key needed: without a token GitHub allows 60 requests an hour per IP, and a daily run makes one per repository. Set `HARRIER_GITHUB_TOKEN` to a token with no scopes to raise that limit.
+- **Repositories read:** `backend-br/vagas`, `frontendbr/vagas`, `react-brasil/vagas` and `androiddevbr/vagas`. On 2026-12-08 they had 34, 11, 8 and 2 open issues, the newest from that week in the first three. Each open issue is one job, posted by the company or a recruiter.
+- **How a post is read:**
+  - Titles follow `[Location] Role na Company`, sometimes with ` @ `, ` - ` or ` at ` before the company.
+  - The labels carry the contract and the work model. `CLT`, `PJ`, `Freela` or `Freelance`, and `Contrato` (a fixed term or international contractor role) map to the contract type. `Remoto`, `Híbrido`, `Presencial` and `Alocado` map to the work model. react-brasil prefixes labels with emoji (`⚖ PJ`, `🏢 Remoto`), which are ignored.
+  - A post labeled both CLT and PJ leaves the contract unknown, since it fits either.
+  - The location is the bracket. A bracket that only says Remoto, or a city without a country, is taken as Brazil.
+  - Pay is read from the first line of the body with an amount, like `R$ 15.000 a R$ 18.000`. Amounts in BRL without a period are monthly.
+  - Pull requests (the API lists them with issues), notices labeled `Avisos`, and issues opened more than 45 days ago are skipped: some stay open long after the job is filled.
+- **Terms:** GitHub's API terms allow this use within the rate limits. Links go to the issue on GitHub, where the post says how to apply.
+
+## Brazilian boards that were left out
+
+Surveyed on 2026-12-08 for CLT and PJ jobs. The rule was a public API or feed whose terms allow automated reading; scraping HTML pages was ruled out from the start.
+
+| Board | What exists | Why it is out |
+| --- | --- | --- |
+| Gupy | The job portal calls an internal JSON API. It is not documented, it moved between hosts (`portal.api.gupy.io` answers 404 now) and it only answers the portal itself. | No public API. Reaching it would mean imitating the portal. GeekHunter posts its jobs on Gupy too. |
+| Remotar | `api.remotar.com.br/jobs` answers JSON without a key, about 5,000 remote and hybrid jobs. | Its terms of use forbid using scripts on the site, copies by robots or crawlers, and reproducing its content without permission. It could come in with written permission from Remotar. |
+| Programathor | HTML pages only; robots.txt allows job pages. | No API or feed, so only scraping. |
+| GeekHunter | Jobs are posted on Gupy. | Same as Gupy. |
+| Trampos.co | No public API or feed found. | Only scraping. |
+
+LinkedIn job alerts by email, planned for phase 2, cover many Brazilian CLT and PJ jobs these boards miss.

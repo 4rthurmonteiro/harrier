@@ -17,8 +17,13 @@ final class SourceException implements Exception {
 const userAgent = 'harrier (+https://github.com/4rthurmonteiro/harrier)';
 
 /// Gets [url] and decodes its JSON body.
-Future<Object?> getJson(http.Client client, Uri url, {required String source}) async {
-  final body = await getText(client, url, source: source, accept: 'application/json');
+Future<Object?> getJson(
+  http.Client client,
+  Uri url, {
+  required String source,
+  Map<String, String> headers = const {},
+}) async {
+  final body = await getText(client, url, source: source, accept: 'application/json', headers: headers);
   try {
     return jsonDecode(body);
   } on FormatException catch (error) {
@@ -27,10 +32,16 @@ Future<Object?> getJson(http.Client client, Uri url, {required String source}) a
 }
 
 /// Gets [url] and decodes its body as UTF-8.
-Future<String> getText(http.Client client, Uri url, {required String source, String accept = '*/*'}) async {
+Future<String> getText(
+  http.Client client,
+  Uri url, {
+  required String source,
+  String accept = '*/*',
+  Map<String, String> headers = const {},
+}) async {
   final http.Response response;
   try {
-    response = await client.get(url, headers: {'User-Agent': userAgent, 'Accept': accept});
+    response = await client.get(url, headers: {'User-Agent': userAgent, 'Accept': accept, ...headers});
   } on Exception catch (error) {
     throw SourceException(source, 'request to ${url.host} failed: $error');
   }

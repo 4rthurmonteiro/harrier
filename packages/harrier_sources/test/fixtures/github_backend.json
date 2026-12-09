@@ -1,0 +1,139 @@
+[
+ {
+  "number": 12510,
+  "title": "[Remoto] Desenvolvedor(a) Flutter Sênior na Acme",
+  "html_url": "https://github.com/backend-br/vagas/issues/12510",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "PJ",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "Remoto",
+    "color": "ededed"
+   },
+   {
+    "id": 2,
+    "name": "Sênior",
+    "color": "ededed"
+   },
+   {
+    "id": 3,
+    "name": "verificada",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-12-08T15:00:00Z",
+  "updated_at": "2026-12-08T15:00:00Z",
+  "body": "## Descrição da vaga\n\nApp em Flutter e Dart.\n\n## Salário\n\nR$ 15.000 a R$ 18.000\n\n## Regime\n\nPJ"
+ },
+ {
+  "number": 12509,
+  "title": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET Sênior na Hause Tech",
+  "html_url": "https://github.com/backend-br/vagas/issues/12509",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "CLT",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "PJ",
+    "color": "ededed"
+   },
+   {
+    "id": 2,
+    "name": "Presencial",
+    "color": "ededed"
+   },
+   {
+    "id": 3,
+    "name": "Sênior",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-12-07T12:00:00Z",
+  "updated_at": "2026-12-07T12:00:00Z",
+  "body": "Vaga presencial.\nRemuneração: a combinar"
+ },
+ {
+  "number": 12508,
+  "title": "Atualiza o README",
+  "html_url": "https://github.com/backend-br/vagas/issues/12508",
+  "state": "open",
+  "labels": [],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-12-06T12:00:00Z",
+  "updated_at": "2026-12-06T12:00:00Z",
+  "body": "Corrige link.",
+  "pull_request": {
+   "url": "https://api.github.com/repos/backend-br/vagas/pulls/12508"
+  }
+ },
+ {
+  "number": 12507,
+  "title": "[Remote] Senior Backend Engineer (Kotlin) - Scanz",
+  "html_url": "https://github.com/backend-br/vagas/issues/12507",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "Contrato",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "Remoto",
+    "color": "ededed"
+   },
+   {
+    "id": 2,
+    "name": "Sênior",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-12-05T10:00:00Z",
+  "updated_at": "2026-12-05T10:00:00Z",
+  "body": "## Salary range\n\nNot disclosed: tell us your expected annual compensation in USD."
+ },
+ {
+  "number": 12400,
+  "title": "[Remoto] Vaga antiga na Velha",
+  "html_url": "https://github.com/backend-br/vagas/issues/12400",
+  "state": "open",
+  "labels": [
+   {
+    "id": 0,
+    "name": "CLT",
+    "color": "ededed"
+   },
+   {
+    "id": 1,
+    "name": "Remoto",
+    "color": "ededed"
+   }
+  ],
+  "user": {
+   "login": "poster"
+  },
+  "created_at": "2026-09-01T10:00:00Z",
+  "updated_at": "2026-09-01T10:00:00Z",
+  "body": "Antiga."
+ }
+]
