@@ -39,7 +39,7 @@ EOF
 chmod 600 ~/.harrier/env
 ```
 
-The script reads this file into the environment before it runs Harrier. It is the only place the secrets live; nothing goes in the repository.
+Optionally add `HARRIER_GITHUB_TOKEN` (a GitHub token with no scopes) to raise the rate limit for the Brazilian job boards on GitHub; without it they work within GitHub's anonymous limit. The script reads this file into the environment before it runs Harrier. It is the only place the secrets live; nothing goes in the repository.
 
 Then run the script once by hand and read the log:
 
