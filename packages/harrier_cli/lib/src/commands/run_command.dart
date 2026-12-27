@@ -2,8 +2,9 @@ import 'package:harrier_core/harrier_core.dart';
 import 'package:harrier_store/harrier_store.dart';
 
 import '../runner.dart';
+import '../score_waiting.dart';
 
-/// `harrier run`: collect from every source, keep what is new, filter it.
+/// `harrier run`: collect from every source, keep what is new, filter and score it.
 final class RunCommand extends HarrierCommand {
   RunCommand() {
     argParser.addMultiOption('only', help: 'Run only these sources, by id.', valueHelp: 'id');
@@ -14,8 +15,8 @@ final class RunCommand extends HarrierCommand {
 
   @override
   String get description =>
-      'Collect from every source, store what was not seen before and run the fixed filter on it.\n'
-      'Exits with 1 when a source fails; the others are still collected and stored.';
+      'Collect from every source, store what was not seen before, filter it and score what is left.\n'
+      'Exits with 1 when a source or the scoring fails; what the others collected is still stored.';
 
   @override
   Future<int> run() async {
@@ -69,7 +70,8 @@ final class RunCommand extends HarrierCommand {
         '$kept new ${kept == 1 ? 'opportunity' : 'opportunities'} passed the filter. '
         '$waiting waiting in total: see them with `harrier list`.',
       );
-      return failed == 0 ? ExitCode.ok : ExitCode.failure;
+      final scoringWorked = await scoreWaiting(context, criteria, store);
+      return failed == 0 && scoringWorked ? ExitCode.ok : ExitCode.failure;
     } finally {
       store.close();
       client.close();

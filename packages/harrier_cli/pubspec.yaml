@@ -15,6 +15,7 @@ dependencies:
   args: ^2.7.0
   harrier_core: ^0.1.0
   harrier_digest: ^0.1.0
+  harrier_scoring: ^0.1.0
   harrier_sources: ^0.1.0
   harrier_store: ^0.1.0
   http: ^1.6.0

@@ -161,6 +161,74 @@ void main() {
     });
   });
 
+  group('scoring', () {
+    /// Installs a helper that answers "Flutter" for every posting, or runs [script] instead.
+    void installHelper({String? script}) {
+      final file = File(p.join(home.path, 'bin', 'harrier-stack'))..createSync(recursive: true);
+      const answer = r"""sed -E 's/^.*"id":"([0-9a-f]+)".*$/{"id":"\1","stack":["Flutter"]}/'""";
+      file.writeAsStringSync('#!/bin/sh\n${script ?? answer}\n');
+      Process.runSync('chmod', ['+x', file.path]);
+    }
+
+    void writeCriteria({int titlePoints = 55}) => File(p.join(home.path, 'criteria.yaml'))
+        .writeAsStringSync('${_criteria}scoring:\n  title_points: {mobile: $titlePoints}\n  core_skills: [Flutter]\n');
+
+    setUp(writeCriteria);
+
+    test('run scores what passed the filter, and the digest shows it', () async {
+      installHelper();
+      expect(await harrier(['run']), ExitCode.ok);
+      expect(out.toString(), contains('Scored 1 of 1: 1 at or above the cutoff of 60.'));
+      out.clear();
+      await harrier(['digest', '--dry-run']);
+      expect(out.toString(), contains('Score 85: Title matches `Flutter`; asks for Flutter; open to `worldwide`'));
+    });
+
+    test('a job below the cutoff is not in the digest', () async {
+      writeCriteria(titlePoints: 10);
+      installHelper();
+      expect(await harrier(['run']), ExitCode.ok);
+      expect(out.toString(), contains('Scored 1 of 1: 0 at or above'));
+      await harrier(['digest', '--dry-run']);
+      expect(out.toString(), contains('Nothing new today'));
+    });
+
+    test('score scores the waiting jobs again with the new criteria', () async {
+      installHelper();
+      await harrier(['run']);
+      writeCriteria(titlePoints: 40);
+      out.clear();
+      await harrier(['run']);
+      expect(out.toString(), isNot(contains('Scored')));
+      expect(await harrier(['score']), ExitCode.ok);
+      await harrier(['list']);
+      expect(out.toString(), contains('score 70'));
+    });
+
+    test('is skipped without the helper or without the section', () async {
+      expect(await harrier(['run']), ExitCode.ok);
+      expect(out.toString(), contains('Not scored: no helper at ${p.join(home.path, 'bin', 'harrier-stack')}'));
+      File(p.join(home.path, 'criteria.yaml')).writeAsStringSync(_criteria);
+      installHelper();
+      expect(await harrier(['run']), ExitCode.ok);
+      expect(out.toString(), contains('no `scoring` section'));
+    });
+
+    test('a broken helper fails the run, and the job stays in the digest', () async {
+      installHelper(script: 'echo "model is off" >&2; exit 2');
+      expect(await harrier(['run']), ExitCode.failure);
+      expect(err.toString(), contains('failed scoring, after 0 of 1: the helper exited with 2: model is off'));
+      await harrier(['digest', '--dry-run']);
+      expect(out.toString(), contains('Staff Flutter Engineer'));
+    });
+
+    test('fails when no posting can be read', () async {
+      installHelper(script: r"""sed -E 's/^.*"id":"([0-9a-f]+)".*$/{"id":"\1","error":"refused"}/'""");
+      expect(await harrier(['run']), ExitCode.failure);
+      expect(err.toString(), contains('1 could not be read and stay unscored: refused'));
+    });
+  }, testOn: '!windows');
+
   test('sources shows the last run of each source', () async {
     expect(await harrier(['sources']), ExitCode.ok);
     expect(out.toString(), matches(RegExp(r'remoteok +Remote OK +never run')));

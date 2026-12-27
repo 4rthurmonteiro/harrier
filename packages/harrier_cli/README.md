@@ -1,5 +1,5 @@
 # harrier_cli
 
-Command line interface for Harrier: `run`, `digest`, `mark` and `sources`.
+Command line interface for Harrier: `run`, `score`, `digest`, `list`, `mark`, `sources` and `notify`.
 
-Part of [Harrier](../../README.md). Not implemented yet.
+Part of [Harrier](../../README.md).
