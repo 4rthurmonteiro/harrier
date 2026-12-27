@@ -96,6 +96,8 @@ final class SourceRun {
 final class OpportunityStore {
   OpportunityStore._(this._db) {
     _db.execute('PRAGMA foreign_keys = ON');
+    // The daily run and the desktop app may write at the same moment.
+    _db.execute('PRAGMA busy_timeout = 5000');
     _migrate();
   }
 
@@ -212,6 +214,36 @@ final class OpportunityStore {
       status.key,
     ]))
       _read(row),
+  ];
+
+  /// The [limit] opportunities with [status] seen most recently for the first time, newest first.
+  List<StoredOpportunity> latest(OpportunityStatus status, {required int limit}) => [
+    for (final row in _db.select(
+      'SELECT * FROM opportunities WHERE status = ? ORDER BY first_seen DESC, hash LIMIT ?',
+      [status.key, limit],
+    ))
+      _read(row),
+  ];
+
+  /// How many opportunities there are in each status, by source id.
+  Map<String, Map<OpportunityStatus, int>> counts() {
+    final counts = <String, Map<OpportunityStatus, int>>{};
+    for (final row in _db.select(
+      'SELECT source, status, count(*) AS n FROM opportunities GROUP BY source, status ORDER BY source, status',
+    )) {
+      final status = OpportunityStatus.fromKey(row['status'] as String);
+      (counts[row['source'] as String] ??= {})[status] = row['n'] as int;
+    }
+    return counts;
+  }
+
+  /// Every score of the opportunities with [status], highest first.
+  List<int> scores(OpportunityStatus status) => [
+    for (final row in _db.select(
+      'SELECT score FROM opportunities WHERE status = ? AND score IS NOT NULL ORDER BY score DESC',
+      [status.key],
+    ))
+      row['score'] as int,
   ];
 
   /// Sets the status of [hash]. Returns false when there is no such opportunity.

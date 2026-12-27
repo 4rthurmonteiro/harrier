@@ -5,6 +5,7 @@
 library;
 
 export 'src/fetch.dart' show SourceException, userAgent;
+export 'src/all_sources.dart';
 export 'src/github_jobs.dart';
 export 'src/hacker_news.dart';
 export 'src/himalayas.dart';

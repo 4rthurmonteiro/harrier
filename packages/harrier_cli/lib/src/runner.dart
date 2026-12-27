@@ -104,25 +104,13 @@ abstract class HarrierCommand extends Command<int> {
   }
 
   /// Every source. Jobs on Himalayas are searched for [country], or worldwide when null.
-  List<Source> buildSources(http.Client client, {String? country}) => [
-    RemoteOkSource(client: client),
-    RemotiveSource(client: client),
-    HimalayasSource(client: client, country: country, clock: context.clock),
-    WeWorkRemotelySource(client: client, clock: context.clock),
-    HackerNewsSource(client: client, clock: context.clock),
-    GitHubJobsSource(client: client, token: context.environment['HARRIER_GITHUB_TOKEN'], clock: context.clock),
-  ];
+  List<Source> buildSources(http.Client client, {String? country}) => allSources(
+    client: client,
+    country: country,
+    githubToken: context.environment['HARRIER_GITHUB_TOKEN'],
+    clock: context.clock,
+  );
 
   /// The first country in the criteria, `worldwide` aside.
   String? searchCountry(Criteria criteria) => criteria.countries.where((code) => code != 'worldwide').firstOrNull;
-
-  /// Source names by id, for output that names where an item came from.
-  Map<String, String> sourceNames() {
-    final client = context.httpClient();
-    try {
-      return {for (final source in buildSources(client)) source.id: source.name};
-    } finally {
-      client.close();
-    }
-  }
 }
