@@ -8,21 +8,27 @@ import 'package:harrier_core/harrier_core.dart';
 import 'package:harrier_store/harrier_store.dart';
 import 'package:material_ui/material_ui.dart';
 
-Opportunity _job(String title, {String source = 'remoteok', String? organization, String? url, String? description}) =>
-    Opportunity(
-      source: source,
-      kind: OpportunityKind.job,
-      title: title,
-      organization: organization,
-      url: Uri.parse(url ?? 'https://example.com/${title.hashCode}'),
-      description: description,
-      contractType: ContractType.pj,
-      workModel: WorkModel.remote,
-      location: 'Brazil',
-      pay: const Pay(currency: 'BRL', min: 15000, max: 18000, period: PayPeriod.month),
-      publishedAt: DateTime(2026, 12, 7),
-      deadline: DateTime(2026, 12, 30),
-    );
+Opportunity _job(
+  String title, {
+  String source = 'remoteok',
+  String? organization,
+  String? url,
+  String? description,
+  DateTime? deadline,
+}) => Opportunity(
+  source: source,
+  kind: OpportunityKind.job,
+  title: title,
+  organization: organization,
+  url: Uri.parse(url ?? 'https://example.com/${title.hashCode}'),
+  description: description,
+  contractType: ContractType.pj,
+  workModel: WorkModel.remote,
+  location: 'Brazil',
+  pay: const Pay(currency: 'BRL', min: 15000, max: 18000, period: PayPeriod.month),
+  publishedAt: DateTime(2026, 12, 7),
+  deadline: deadline ?? DateTime(2099, 12, 30),
+);
 
 /// Three waiting, one emailed and one filtered out.
 OpportunityStore _seeded() {
@@ -151,7 +157,8 @@ void main() {
     expect(find.text('Own our Dart codebase.'), findsOneWidget);
     expect(find.text('Acme, via Remote OK'), findsOneWidget);
     expect(find.text('PJ'), findsOneWidget);
-    expect(find.text('2026-12-30'), findsOneWidget);
+    expect(find.text('Apply by'), findsOneWidget);
+    expect(find.text('2099-12-30'), findsOneWidget);
 
     await tester.tap(find.text('Open posting'));
     await tester.pump();
@@ -162,6 +169,18 @@ void main() {
     await tester.tap(find.text('Open posting'));
     await tester.pumpAndSettle();
     expect(find.text('Could not open https://acme.dev/1'), findsOneWidget);
+  });
+
+  testWidgets('names company boards and says when a job is closed', (tester) async {
+    store
+      ..addNew([_job('Late Role', source: 'greenhouse:acme', organization: 'Acme', deadline: DateTime(2020))])
+      ..recordSourceRun(SourceRun(source: 'greenhouse:acme', ranAt: DateTime(2026, 12, 8), ok: true));
+    await pumpApp(tester);
+    await tester.tap(find.text('Late Role'));
+    await tester.pump();
+    expect(find.text('Acme, via Greenhouse (acme)'), findsOneWidget);
+    expect(find.text('Closed on'), findsOneWidget);
+    expect(find.text('Apply by'), findsNothing);
   });
 
   testWidgets('marks one as applied, goes to the next and can undo', (tester) async {

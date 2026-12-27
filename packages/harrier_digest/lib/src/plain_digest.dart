@@ -6,16 +6,19 @@ const digestLimit = 10;
 
 /// Picks what goes in a digest: best score first, then newest, at most [max].
 ///
-/// Items scored below [cutoffScore] are left out. Unscored items are kept,
+/// Items closed by the day of [now] are left out, since they may have waited
+/// past their deadline. So are items scored below [cutoffScore]. Unscored items are kept,
 /// after the scored ones, since scoring may not be set up.
 List<StoredOpportunity> selectForDigest(
   Iterable<StoredOpportunity> candidates, {
+  required DateTime now,
   int max = digestLimit,
   int? cutoffScore,
 }) {
   final eligible = [
     for (final item in candidates)
-      if (cutoffScore == null || item.score == null || item.score! >= cutoffScore) item,
+      if (!item.opportunity.isClosedAt(now))
+        if (cutoffScore == null || item.score == null || item.score! >= cutoffScore) item,
   ];
   eligible.sort((a, b) {
     final byScore = (b.score ?? -1).compareTo(a.score ?? -1);

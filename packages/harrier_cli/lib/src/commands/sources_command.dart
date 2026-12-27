@@ -15,7 +15,7 @@ final class SourcesCommand extends HarrierCommand {
     final store = openStore();
     try {
       final runs = store.sourceRuns();
-      final names = sourceNames();
+      final names = sourceNames(runs.keys);
       final idWidth = names.keys.fold(0, (width, id) => id.length > width ? id.length : width);
       final nameWidth = names.values.fold(0, (width, name) => name.length > width ? name.length : width);
       for (final MapEntry(key: id, value: name) in names.entries) {

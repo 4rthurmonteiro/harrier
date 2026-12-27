@@ -88,15 +88,22 @@ Pay? parseSalaryText(String? input) {
   var low = first;
   if (range != null && match[3] == null && range[2] != null && first < 1000) low = first * 1000;
 
-  final period = _period(input);
   final high = second ?? low;
-  final resolved = switch (period) {
-    PayPeriod.unknown when currency == 'BRL' && high >= 1000 => PayPeriod.month,
-    PayPeriod.unknown when currency != 'BRL' && high >= 10000 => PayPeriod.year,
-    _ => period,
-  };
-  return Pay(currency: currency, min: low, max: high, period: resolved);
+  return Pay(
+    currency: currency,
+    min: low,
+    max: high,
+    period: payPeriodIn(input, currency: currency, highest: high),
+  );
 }
+
+/// The period named in [input], or else the usual one for an amount like
+/// [highest] in [currency]. See [parseSalaryText].
+PayPeriod payPeriodIn(String input, {required String currency, required num highest}) => switch (_period(input)) {
+  PayPeriod.unknown when currency == 'BRL' && highest >= 1000 => PayPeriod.month,
+  PayPeriod.unknown when currency != 'BRL' && highest >= 10000 => PayPeriod.year,
+  final period => period,
+};
 
 num? _parseNumber(String digits, {required bool brazilian}) {
   var cleaned = digits.replaceAll(RegExp(r'[.,]$'), '');
@@ -117,6 +124,8 @@ PayPeriod _period(String input) {
   final lower = input.toLowerCase();
   if (RegExp(r'/\s*h(ou)?r|per hour|hourly|an hour|/\s*hora|por hora').hasMatch(lower)) return PayPeriod.hour;
   if (RegExp(r'/\s*day|per day|daily').hasMatch(lower)) return PayPeriod.day;
+  // Only right after an amount: `40h/week` says nothing about the pay.
+  if (RegExp(r'[\dk]\s*/\s*(week|wk|semana)\b').hasMatch(lower)) return PayPeriod.week;
   if (RegExp(r'/\s*mo(nth)?|per month|monthly|/\s*mês|por mês|mensal').hasMatch(lower)) return PayPeriod.month;
   if (RegExp(r'/\s*y(ea)?r|per year|annual|yearly|/\s*ano|por ano|ao ano|anual').hasMatch(lower)) return PayPeriod.year;
   if (RegExp(r'per project|fixed price|/\s*project').hasMatch(lower)) return PayPeriod.project;

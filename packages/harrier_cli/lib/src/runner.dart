@@ -103,14 +103,12 @@ abstract class HarrierCommand extends Command<int> {
     return OpportunityStore.open(path);
   }
 
-  /// Every source. Jobs on Himalayas are searched for [country], or worldwide when null.
-  List<Source> buildSources(http.Client client, {String? country}) => allSources(
+  /// Every source, with the companies watched in [criteria].
+  List<Source> buildSources(http.Client client, Criteria criteria) => allSources(
     client: client,
-    country: country,
+    country: criteria.countries.where((code) => code != 'worldwide').firstOrNull,
+    watched: criteria.watchedCompanies,
     githubToken: context.environment['HARRIER_GITHUB_TOKEN'],
     clock: context.clock,
   );
-
-  /// The first country in the criteria, `worldwide` aside.
-  String? searchCountry(Criteria criteria) => criteria.countries.where((code) => code != 'worldwide').firstOrNull;
 }

@@ -2,4 +2,4 @@
 
 Builds the daily digest email and sends it through the Gmail API.
 
-Part of [Harrier](../../README.md). Not implemented yet.
+Part of [Harrier](../../README.md).

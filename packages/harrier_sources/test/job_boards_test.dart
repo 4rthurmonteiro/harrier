@@ -124,6 +124,24 @@ void main() {
       expect(jobs[2].pay, isNull);
     });
 
+    test('keeps weekly and daily pay apart', () async {
+      Future<PayPeriod?> period(String name) async {
+        final client = MockClient(
+          (request) async => http.Response(
+            request.url.queryParameters['page'] == '1'
+                ? '{"jobs": [{"guid": "https://x.com/1", "title": "Dev", "minSalary": 2000, "currency": "USD", '
+                      '"salaryPeriod": "$name"}]}'
+                : '{"jobs": []}',
+            200,
+          ),
+        );
+        return (await HimalayasSource(client: client).fetch()).single.pay?.period;
+      }
+
+      expect(await period('weekly'), PayPeriod.week);
+      expect(await period('daily'), PayPeriod.day);
+    });
+
     test('asks for worldwide jobs when no country is set', () {
       final url = HimalayasSource(client: http.Client(), country: null).pageUrl(3);
       expect(url.queryParameters['worldwide'], 'true');

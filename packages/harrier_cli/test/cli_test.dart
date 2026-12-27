@@ -64,6 +64,18 @@ http.Client _client({bool failRemotive = false, List<http.Request>? gmail, bool 
     'himalayas.app' => _json({'jobs': []}),
     'hn.algolia.com' => _json({'hits': []}),
     'api.github.com' => _json([]),
+    'boards-api.greenhouse.io' when url.path == '/v1/boards/acme/jobs' => _json({
+      'jobs': [
+        for (final (id, title) in [(1, 'Staff Flutter Engineer'), (2, 'Flutter Developer')])
+          {
+            'id': id,
+            'title': title,
+            'company_name': 'ACME',
+            'absolute_url': 'https://job-boards.greenhouse.io/acme/jobs/$id',
+            'location': {'name': 'Remote, Worldwide'},
+          },
+      ],
+    }),
     'weworkremotely.com' => http.Response('<rss version="2.0"><channel></channel></rss>', 200),
     _ => http.Response('unexpected ${request.url}', 404),
   };
@@ -135,6 +147,26 @@ void main() {
       expect(await harrier(['run', '--only', 'remoteok']), ExitCode.ok);
       expect(out.toString(), contains('Remote OK'));
       expect(out.toString(), isNot(contains('Remotive')));
+    });
+
+    test('reads each watched company, and keeps a repeated job only once', () async {
+      File(p.join(home.path, 'criteria.yaml'))
+          .writeAsStringSync('${_criteria}watched_companies:\n  greenhouse: [gone, acme]\n');
+      expect(await harrier(['run']), ExitCode.failure);
+      expect(err.toString(), contains('failed Greenhouse (gone)'));
+      expect(err.toString(), contains('no job board called `gone`'));
+      expect(
+        out.toString(),
+        contains('ok Greenhouse (acme): 2 fetched, 2 new, 1 kept, 1 already kept from another posting'),
+      );
+
+      out.clear();
+      await harrier(['list']);
+      expect('Staff Flutter Engineer'.allMatches(out.toString()), hasLength(1));
+      expect(out.toString(), contains('ACME | Greenhouse (acme)'));
+      out.clear();
+      await harrier(['sources']);
+      expect(out.toString(), matches(RegExp(r'greenhouse:gone +Greenhouse \(gone\) +failed')));
     });
 
     test('rejects an unknown source', () async {

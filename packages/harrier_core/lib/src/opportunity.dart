@@ -37,7 +37,7 @@ enum ContractType {
 enum WorkModel { remote, hybrid, onsite, unknown }
 
 /// What a pay amount refers to.
-enum PayPeriod { hour, day, month, year, project, unknown }
+enum PayPeriod { hour, day, week, month, year, project, unknown }
 
 /// What an opportunity pays, as published by the source.
 ///
@@ -136,6 +136,13 @@ final class Opportunity {
 
   /// Stable key used to deduplicate. See [opportunityHash].
   final String hash;
+
+  /// Whether the deadline is before the day of [now]. The last day still counts as open.
+  bool isClosedAt(DateTime now) {
+    final last = deadline;
+    if (last == null) return false;
+    return DateTime(last.year, last.month, last.day).isBefore(DateTime(now.year, now.month, now.day));
+  }
 
   @override
   String toString() => 'Opportunity($source, $title, $url)';

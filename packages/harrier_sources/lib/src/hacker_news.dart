@@ -124,7 +124,7 @@ final class _Thread {
 WorkModel _workModel(String header) {
   final hybrid = RegExp(r'\bhybrid\b').hasMatch(header);
   final onsite = RegExp(r'\b(onsite|on-site|in office|in-office)\b').hasMatch(header);
-  final remote = RegExp(r'\bremote\b').hasMatch(header);
+  final remote = RegExp(r'(?<!\b(?:not|no|non)[ -])\bremote\b').hasMatch(header);
   if (hybrid) return WorkModel.hybrid;
   if (remote && !onsite) return WorkModel.remote;
   if (onsite && !remote) return WorkModel.onsite;

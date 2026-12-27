@@ -217,6 +217,15 @@ void main() {
     expect(store.latest(OpportunityStatus.sent, limit: 10), isEmpty);
   });
 
+  test('keptSince leaves out filtered and older ones', () {
+    store.addNew([_job('old')], now: monday);
+    store.addNew([_job('new'), _job('sent'), _job('filtered')], now: tuesday);
+    store.setStatus(_job('sent').hash, OpportunityStatus.sent);
+    store.setStatus(_job('filtered').hash, OpportunityStatus.filtered);
+    expect(store.keptSince(tuesday).map((item) => item.opportunity.externalId), unorderedEquals(['new', 'sent']));
+    expect(store.keptSince(monday), hasLength(3));
+  });
+
   test('counts by source and status, and lists scores', () {
     expect(store.counts(), isEmpty);
     store.addNew([_job('1'), _job('2'), _job('3')], now: monday);

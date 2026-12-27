@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
+import 'opportunity.dart';
+
 /// Query parameters that only track where a click came from.
 const _trackingParameters = {'ref', 'referrer', 'source', 'src', 'gclid', 'fbclid', 'mc_cid', 'mc_eid'};
 
@@ -49,3 +51,18 @@ String opportunityHash({required String source, required Uri url, String? extern
   final key = id != null && id.isNotEmpty ? 'id:${source.trim().toLowerCase()}:$id' : 'url:${normalizeUrl(url)}';
   return sha256.convert(utf8.encode(key)).toString();
 }
+
+/// Text that comes out the same for a job posted in more than one place: its
+/// title and company, ignoring case, punctuation and spaces.
+///
+/// Null when there is no company to tell jobs apart, and for tenders and
+/// grants, whose titles repeat.
+String? sameJobKey(Opportunity opportunity) {
+  if (opportunity.kind case OpportunityKind.tender || OpportunityKind.grant) return null;
+  final title = _plain(opportunity.title);
+  final organization = _plain(opportunity.organization ?? '');
+  return title.isEmpty || organization.isEmpty ? null : '$title @ $organization';
+}
+
+/// Keeps letters, digits, `+` and `#`, so C, C++ and C# stay different.
+String _plain(String text) => text.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}+#]+', unicode: true), ' ').trim();

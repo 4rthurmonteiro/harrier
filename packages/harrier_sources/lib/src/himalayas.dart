@@ -112,7 +112,8 @@ final class HimalayasSource implements Source {
       period: switch (text(job['salaryPeriod'])) {
         'annual' => PayPeriod.year,
         'monthly' => PayPeriod.month,
-        'weekly' || 'daily' => PayPeriod.day,
+        'weekly' => PayPeriod.week,
+        'daily' => PayPeriod.day,
         'hourly' => PayPeriod.hour,
         _ => PayPeriod.unknown,
       },

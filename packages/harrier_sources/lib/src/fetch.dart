@@ -4,10 +4,13 @@ import 'package:http/http.dart' as http;
 
 /// A source could not be read: network error, bad status or unexpected body.
 final class SourceException implements Exception {
-  SourceException(this.source, this.message);
+  SourceException(this.source, this.message, {this.statusCode});
 
   final String source;
   final String message;
+
+  /// The HTTP status, when that is what went wrong.
+  final int? statusCode;
 
   @override
   String toString() => 'Source `$source` failed: $message';
@@ -46,7 +49,7 @@ Future<String> getText(
     throw SourceException(source, 'request to ${url.host} failed: $error');
   }
   if (response.statusCode != 200) {
-    throw SourceException(source, '${url.host} answered ${response.statusCode}');
+    throw SourceException(source, '${url.host} answered ${response.statusCode}', statusCode: response.statusCode);
   }
   try {
     return utf8.decode(response.bodyBytes);
