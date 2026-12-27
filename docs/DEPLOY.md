@@ -4,12 +4,12 @@ Harrier is meant to run once a day, in the morning: `harrier run` collects, then
 
 ## 1. Build the executable
 
-You need Dart 3.14 or later to build, but not to run the result.
+You need Flutter 3.50 or later to build, but not to run the result. It brings Dart, and the desktop app shares the workspace with the CLI.
 
 ```sh
 git clone https://github.com/4rthurmonteiro/harrier.git
 cd harrier
-dart pub get
+flutter pub get
 cd packages/harrier_cli
 dart build cli -o ~/.harrier/app
 ```

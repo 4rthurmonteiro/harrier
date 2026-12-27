@@ -60,17 +60,18 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 
 ### Phase 4: showcase
 - [ ] Docs on writing a new connector
-- [ ] Flutter desktop app for macOS, Linux and Windows, on the same history as the CLI: jobs by score, status and sources
+- [x] Flutter desktop app for macOS, Linux and Windows, on the same history as the CLI: jobs by score, status and sources
 
 ## Development
 
-Harrier is a Dart [pub workspace](https://dart.dev/tools/pub/workspaces) with [Melos](https://melos.invertase.dev) scripts. You need Dart 3.14 or later.
+Harrier is a Dart [pub workspace](https://dart.dev/tools/pub/workspaces) with [Melos](https://melos.invertase.dev) scripts. You need Flutter 3.50 or later, which brings Dart 3.14.
 
 ```sh
-dart pub get
+flutter pub get
 dart run melos run analyze
 dart run melos run format:check
-dart run melos run test
+dart run melos run test       # the packages
+dart run melos run test:app   # the desktop app
 ```
 
 | Package | Responsibility |
@@ -81,6 +82,7 @@ dart run melos run test
 | `harrier_store` | SQLite history with deduplication and status |
 | `harrier_digest` | Digest email sent through the Gmail API |
 | `harrier_cli` | `run`, `score`, `digest`, `list`, `mark`, `sources` and `notify` commands |
+| `harrier_app` (in `apps/`) | Desktop app to read the opportunities, mark them and follow the sources |
 
 Copy `criteria.example.yaml` to `criteria.yaml` and adjust it. Secrets only go in environment variables.
 
@@ -96,6 +98,16 @@ dart run harrier_cli:harrier digest --dry-run    # print today's digest
 dart run harrier_cli:harrier digest              # email it through Gmail
 dart run harrier_cli:harrier sources             # each source and its last run
 ```
+
+The desktop app opens the same history, so what you mark in one shows in the other:
+
+```sh
+cd apps/harrier_app
+flutter run -d macos              # or linux, or windows
+flutter build macos --release     # writes build/macos/Build/Products/Release/Harrier.app
+```
+
+It lists the opportunities by score with the reason for each one, opens the posting, marks it as applied or dismissed and shows how the scores and the sources are doing. The cutoff comes from `criteria.yaml` in `~/.harrier`.
 
 To run it every morning with cron or launchd, and hear about failures, see [docs/DEPLOY.md](docs/DEPLOY.md).
 
