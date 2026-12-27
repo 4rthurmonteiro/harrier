@@ -38,6 +38,23 @@ final class WatchedCompanies {
   final List<String> ashby;
 }
 
+/// How jobs are scored, from the `scoring` section.
+final class ScoringCriteria {
+  const ScoringCriteria({this.titlePoints = const {}, this.coreSkills = const [], this.relatedSkills = const []});
+
+  /// The most points a title group can be worth.
+  static const maxTitlePoints = 60;
+
+  /// Points per title group of [Criteria.titles], from 0 to [maxTitlePoints].
+  final Map<String, int> titlePoints;
+
+  /// Technologies the person works with every day.
+  final List<String> coreSkills;
+
+  /// Technologies close to those, worth less.
+  final List<String> relatedSkills;
+}
+
 /// What a person is looking for, read from `criteria.yaml`.
 ///
 /// See `criteria.example.yaml` at the repository root for every key.
@@ -52,6 +69,7 @@ final class Criteria {
     required this.countries,
     this.minPay = const MinPay(),
     this.cutoffScore = 60,
+    this.scoring,
     this.watchedCompanies = const WatchedCompanies(),
   });
 
@@ -92,6 +110,9 @@ final class Criteria {
 
   /// Items scored below this, from 0 to 100, are not emailed.
   final int cutoffScore;
+
+  /// How to score jobs, or null when the file has no `scoring` section.
+  final ScoringCriteria? scoring;
 
   final WatchedCompanies watchedCompanies;
 
@@ -177,11 +198,32 @@ final class _Reader {
         pjMonthly: _amount(minPay['pj_monthly'], 'min_pay.pj_monthly'),
       ),
       cutoffScore: cutoff,
+      scoring: root['scoring'] == null ? null : _scoring(_map(root['scoring'], 'scoring'), titles.keys),
       watchedCompanies: WatchedCompanies(
         greenhouse: _optionalStrings(watched['greenhouse'], 'watched_companies.greenhouse'),
         lever: _optionalStrings(watched['lever'], 'watched_companies.lever'),
         ashby: _optionalStrings(watched['ashby'], 'watched_companies.ashby'),
       ),
+    );
+  }
+
+  ScoringCriteria _scoring(Map<Object?, Object?> section, Iterable<String> groups) {
+    const max = ScoringCriteria.maxTitlePoints;
+    final titlePoints = <String, int>{};
+    for (final MapEntry(:key, :value) in _optionalMap(section['title_points'], 'scoring.title_points').entries) {
+      final path = 'scoring.title_points.$key';
+      if (!groups.contains(key)) {
+        throw CriteriaException(path, 'unknown title group, expected one of ${groups.join(', ')}');
+      }
+      if (value is! int || value < 0 || value > max) {
+        throw CriteriaException(path, 'expected a whole number from 0 to $max, got `$value`');
+      }
+      titlePoints['$key'] = value;
+    }
+    return ScoringCriteria(
+      titlePoints: titlePoints,
+      coreSkills: _optionalStrings(section['core_skills'], 'scoring.core_skills'),
+      relatedSkills: _optionalStrings(section['related_skills'], 'scoring.related_skills'),
     );
   }
 

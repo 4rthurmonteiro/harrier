@@ -1,4 +1,7 @@
-/// Scores opportunities from 0 to 100 with an LLM, against a base resume and the criteria file.
-///
-/// Not implemented yet. See the Phase 1 issues on GitHub.
+/// Scores jobs from 0 to 100: fixed rules from the criteria file, plus the
+/// technologies a local model reads in each posting.
 library;
+
+export 'src/apple_stack_reader.dart';
+export 'src/job_scorer.dart';
+export 'src/stack_reader.dart';

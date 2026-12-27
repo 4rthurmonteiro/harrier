@@ -36,6 +36,8 @@ void main() {
     expect(criteria.minPay.cltMonthly, isNull);
     expect(criteria.cutoffScore, 60);
     expect(criteria.watchedCompanies.greenhouse, isEmpty);
+    expect(criteria.scoring!.titlePoints.keys, unorderedEquals(criteria.titles.keys));
+    expect(criteria.scoring!.coreSkills, contains('Flutter'));
   });
 
   test('fills defaults for optional keys and upper cases currencies', () {
@@ -51,6 +53,16 @@ void main() {
     final criteria = Criteria.parse('$_minimal\nmin_pay:\n  clt_monthly: 15000\n  freelance_hourly: 45.5\n');
     expect(criteria.minPay.cltMonthly, 15000);
     expect(criteria.minPay.freelanceHourly, 45.5);
+  });
+
+  test('reads the scoring section, and leaves it null when missing', () {
+    expect(Criteria.parse(_minimal).scoring, isNull);
+    final scoring = Criteria.parse(
+      '$_minimal\nscoring:\n  title_points: {mobile: 55}\n  core_skills: [Dart]\n  related_skills: [Swift]\n',
+    ).scoring!;
+    expect(scoring.titlePoints, {'mobile': 55});
+    expect(scoring.coreSkills, ['Dart']);
+    expect(scoring.relatedSkills, ['Swift']);
   });
 
   group('rejects', () {
@@ -105,6 +117,17 @@ void main() {
 
     test('a cutoff outside 0 to 100', () {
       expect(() => Criteria.parse('$_minimal\ncutoff_score: 120\n'), _throwsAt('cutoff_score'));
+    });
+
+    test('title points for an unknown group or out of range', () {
+      expect(
+        () => Criteria.parse('$_minimal\nscoring:\n  title_points: {sales: 10}\n'),
+        _throwsAt('scoring.title_points.sales'),
+      );
+      expect(
+        () => Criteria.parse('$_minimal\nscoring:\n  title_points: {mobile: 61}\n'),
+        _throwsAt('scoring.title_points.mobile'),
+      );
     });
 
     test('a list item that is not text', () {
