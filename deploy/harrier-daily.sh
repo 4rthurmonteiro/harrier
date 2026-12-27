@@ -8,7 +8,7 @@
 #
 # Settings:
 #   HARRIER_HOME      where criteria.yaml, harrier.db and the logs live (~/.harrier)
-#   HARRIER_BIN       the harrier executable ($HARRIER_HOME/bundle/bin/harrier)
+#   HARRIER_BIN       the harrier executable ($HARRIER_HOME/app/bundle/bin/harrier)
 #   HARRIER_ENV_FILE  file with the Gmail variables, read before running ($HARRIER_HOME/env)
 #   HARRIER_ALERT_URL optional URL that receives the end of the log by POST on failure
 #   HARRIER_LOG_DAYS  days of logs to keep (30)
@@ -26,7 +26,7 @@ if [ -f "$env_file" ]; then
   . "$env_file"
   set +a
 fi
-bin="${HARRIER_BIN:-$HARRIER_HOME/bundle/bin/harrier}"
+bin="${HARRIER_BIN:-$HARRIER_HOME/app/bundle/bin/harrier}"
 
 log_dir="$HARRIER_HOME/logs"
 mkdir -p "$log_dir"
@@ -46,7 +46,7 @@ step() {
 
 cd "$HARRIER_HOME" || exit 1
 if [ ! -x "$bin" ]; then
-  say "no harrier executable at $bin; build it with: dart build cli -o $HARRIER_HOME (in packages/harrier_cli)"
+  say "no harrier executable at $bin; build it with: dart build cli -o $HARRIER_HOME/app (in packages/harrier_cli)"
   failed+=("setup")
 else
   # The digest goes out even when a source failed: the others still collected.

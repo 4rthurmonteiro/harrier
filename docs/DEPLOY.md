@@ -11,10 +11,14 @@ git clone https://github.com/4rthurmonteiro/harrier.git
 cd harrier
 dart pub get
 cd packages/harrier_cli
-dart build cli -o ~/.harrier
+dart build cli -o ~/.harrier/app
 ```
 
-This writes `~/.harrier/bundle/bin/harrier` and the libraries it needs, SQLite included, next to it in `bundle/lib`. Keep the bundle together. Build it again after each `git pull`.
+This writes `~/.harrier/app/bundle/bin/harrier` and the libraries it needs, SQLite included, next to it in `bundle/lib`. Keep the bundle together. Build it again after each `git pull`.
+
+**Never build straight into `~/.harrier`.** `dart build cli` empties the output folder first, which would delete your criteria, your Gmail variables and the history. An earlier version of this guide said to do that: if you followed it, build into `app` from now on and delete the old `~/.harrier/bundle`.
+
+On a Mac, also build the helper that lets Harrier score jobs with Apple's on-device model: see [SCORING.md](SCORING.md). Without it Harrier works, but nothing is scored.
 
 ## 2. Set up `~/.harrier`
 
@@ -24,7 +28,8 @@ This writes `~/.harrier/bundle/bin/harrier` and the libraries it needs, SQLite i
   env             Gmail variables, readable only by you
   harrier.db      created on the first run
   logs/           one file per day, kept for 30 days
-  bundle/         the executable from step 1
+  app/            the executable from step 1, emptied by each build
+  bin/            the scoring helper, on a Mac
 ```
 
 Create `env` with the four variables from [GMAIL.md](GMAIL.md):
@@ -86,8 +91,9 @@ Settings the script reads:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `HARRIER_HOME` | `~/.harrier` | Criteria, database, logs and bundle |
-| `HARRIER_BIN` | `$HARRIER_HOME/bundle/bin/harrier` | The executable |
+| `HARRIER_HOME` | `~/.harrier` | Criteria, database, logs and executable |
+| `HARRIER_BIN` | `$HARRIER_HOME/app/bundle/bin/harrier` | The executable |
+| `HARRIER_STACK_BIN` | `$HARRIER_HOME/bin/harrier-stack` | The scoring helper, see [SCORING.md](SCORING.md) |
 | `HARRIER_ENV_FILE` | `$HARRIER_HOME/env` | File loaded into the environment first |
 | `HARRIER_ALERT_URL` | none | Receives the end of the log by POST on failure |
 | `HARRIER_LOG_DAYS` | `30` | Days of logs to keep |
@@ -102,6 +108,7 @@ Settings the script reads:
 
 How it differs from running at home:
 
+- Jobs are not scored, since the runner has no Apple model. The digest shows the newest first.
 - The schedule is in UTC, and GitHub may start scheduled runs late when it is busy.
 - The database is kept in the Actions cache between runs. A cache unused for 7 days is dropped, which only matters if the workflow stops for a week: then the next run starts with an empty history and may send items again.
 - GitHub emails you when a scheduled run fails. `HARRIER_ALERT_URL` is not used there.
