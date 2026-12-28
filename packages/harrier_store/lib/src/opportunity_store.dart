@@ -19,7 +19,7 @@ enum OpportunityStatus {
   /// Marked as not interesting from the digest.
   dismissed('dismissed'),
 
-  /// Collected but dropped by the fixed filter. Never emailed.
+  /// Collected but dropped by the fixed filter, or the same job as one kept before. Never emailed.
   filtered('filtered');
 
   const OpportunityStatus(this.key);
@@ -221,6 +221,15 @@ final class OpportunityStore {
     for (final row in _db.select(
       'SELECT * FROM opportunities WHERE status = ? ORDER BY first_seen DESC, hash LIMIT ?',
       [status.key, limit],
+    ))
+      _read(row),
+  ];
+
+  /// Opportunities first seen since [since] that were not filtered out, oldest first.
+  List<StoredOpportunity> keptSince(DateTime since) => [
+    for (final row in _db.select(
+      'SELECT * FROM opportunities WHERE status != ? AND first_seen >= ? ORDER BY first_seen, hash',
+      [OpportunityStatus.filtered.key, _time(since)],
     ))
       _read(row),
   ];

@@ -54,7 +54,7 @@ void main() {
   test('reads onsite, contract and hybrid posts', () {
     expect(posts[1].workModel, WorkModel.onsite);
     expect(posts[1].contractType, ContractType.contractor);
-    expect(posts[1].location, 'ONSITE in Berlin');
+    expect(posts[1].location, 'ONSITE in Berlin (not remote)');
     expect(posts[2].workModel, WorkModel.hybrid);
     expect(posts[2].pay, isNull);
   });

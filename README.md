@@ -17,7 +17,7 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 
 1. **Collect** from sources with an API, an RSS feed or an email alert. No fragile scraping.
 2. **Normalize** everything into one `Opportunity` model.
-3. **Deduplicate** against a local SQLite history, so nothing shows up twice.
+3. **Deduplicate** against a local SQLite history, so nothing shows up twice, not even a job posted in two places.
 4. **Filter** with fixed rules from your criteria: work model, accepted contract types (contractor, CLT, PJ, freelance), currency and minimum pay, open to your country, deadline still ahead.
 5. **Score** what is left from 0 to 100, with rules from your criteria and the technologies a local model reads in each posting. See [docs/SCORING.md](docs/SCORING.md).
 6. **Email** a daily digest with at most 10 items. Links in the email mark an item as applied or dismissed.
@@ -42,7 +42,7 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 
 ### Phase 1: jobs MVP
 - [x] Melos monorepo, `Opportunity` model, SQLite with deduplication
-- [ ] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
+- [x] Connectors: RemoteOK, Remotive, Himalayas, WWR, Hacker News, Greenhouse, Lever, Ashby
 - [x] Connectors for Brazilian job boards (CLT and PJ)
 - [x] Fixed filter: work model, contract type, currency and minimum pay, open to Brazil or worldwide
 - [x] Plain text digest sent through Gmail

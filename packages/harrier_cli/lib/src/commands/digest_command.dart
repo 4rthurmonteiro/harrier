@@ -25,15 +25,19 @@ final class DigestCommand extends HarrierCommand {
     // Read the Gmail settings first, so a broken setup fails even on a quiet day.
     final settings = dryRun ? null : GmailSettings.fromEnvironment(context.environment);
     final criteria = loadCriteria();
-    final names = sourceNames();
     final store = openStore();
     try {
-      final items = selectForDigest(store.withStatus(OpportunityStatus.newItem), cutoffScore: criteria.cutoffScore);
+      final now = context.clock();
+      final items = selectForDigest(
+        store.withStatus(OpportunityStatus.newItem),
+        now: now,
+        cutoffScore: criteria.cutoffScore,
+      );
       if (items.isEmpty) {
         context.out.writeln('Nothing new today: no digest.');
         return ExitCode.ok;
       }
-      final now = context.clock();
+      final names = sourceNames(items.map((item) => item.opportunity.source));
       final subject = digestSubject(items.length, date: now);
       final body = renderPlainDigest(items, date: now, sourceNames: names);
       if (settings == null) {

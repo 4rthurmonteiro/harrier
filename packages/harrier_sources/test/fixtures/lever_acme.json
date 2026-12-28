@@ -1,0 +1,34 @@
+[
+  {
+    "id": "6ed76ce8-0000-4000-8000-000000000001",
+    "text": "Senior Flutter Engineer",
+    "hostedUrl": "https://jobs.lever.co/acme/6ed76ce8-0000-4000-8000-000000000001",
+    "applyUrl": "https://jobs.lever.co/acme/6ed76ce8-0000-4000-8000-000000000001/apply",
+    "categories": {"commitment": "Contractor", "team": "Mobile", "location": "São Paulo", "allLocations": ["São Paulo", "Lisbon"]},
+    "country": "BR",
+    "workplaceType": "remote",
+    "createdAt": 1796083200000,
+    "descriptionPlain": "Build our app.",
+    "description": "<div>Build our app.</div>",
+    "lists": [{"text": "Requirements:", "content": "\n<li>Dart &amp; Flutter</li>\n<li>Firebase</li>"}],
+    "additionalPlain": "We answer everyone.",
+    "salaryRange": {"min": 4000, "max": 6000, "currency": "EUR", "interval": "per-month-salary"}
+  },
+  {
+    "id": "6ed76ce8-0000-4000-8000-000000000002",
+    "text": "Designer",
+    "hostedUrl": "https://jobs.lever.co/acme/6ed76ce8-0000-4000-8000-000000000002",
+    "categories": {"commitment": "Freelancer", "location": "Paris"},
+    "workplaceType": "unspecified",
+    "descriptionPlain": "Draw things.",
+    "lists": [],
+    "additionalPlain": ""
+  },
+  {
+    "id": "6ed76ce8-0000-4000-8000-000000000003",
+    "text": "Office Manager",
+    "hostedUrl": "https://jobs.lever.co/acme/6ed76ce8-0000-4000-8000-000000000003",
+    "categories": {"commitment": "Permanent", "location": "Paris"},
+    "workplaceType": "onsite"
+  }
+]

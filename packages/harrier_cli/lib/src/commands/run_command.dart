@@ -10,6 +10,9 @@ final class RunCommand extends HarrierCommand {
     argParser.addMultiOption('only', help: 'Run only these sources, by id.', valueHelp: 'id');
   }
 
+  /// A company that posts the same job again after this long gets a new chance.
+  static const _repeatWindow = Duration(days: 60);
+
   @override
   String get name => 'run';
 
@@ -26,13 +29,17 @@ final class RunCommand extends HarrierCommand {
     final client = context.httpClient();
     final store = openStore();
     try {
-      final sources = buildSources(client, country: searchCountry(criteria));
+      final sources = buildSources(client, criteria);
       final unknown = only.difference({for (final source in sources) source.id});
       if (unknown.isNotEmpty) {
         throw HarrierCliException(
           'Unknown source ${unknown.join(', ')}. Sources: ${sources.map((source) => source.id).join(', ')}.',
         );
       }
+
+      // The same job often shows up in more than one place: only the first one is kept.
+      final since = context.clock().subtract(_repeatWindow);
+      final known = {for (final item in store.keptSince(since)) ?sameJobKey(item.opportunity)};
 
       var failed = 0;
       var kept = 0;
@@ -51,18 +58,26 @@ final class RunCommand extends HarrierCommand {
 
         final added = store.addNew(fetched, now: ranAt);
         var passed = 0;
+        var repeated = 0;
         for (final opportunity in added) {
           if (filter.check(opportunity).passed) {
-            passed++;
-          } else {
-            store.setStatus(opportunity.hash, OpportunityStatus.filtered, now: ranAt);
+            final key = sameJobKey(opportunity);
+            if (key == null || known.add(key)) {
+              passed++;
+              continue;
+            }
+            repeated++;
           }
+          store.setStatus(opportunity.hash, OpportunityStatus.filtered, now: ranAt);
         }
         kept += passed;
         store.recordSourceRun(
           SourceRun(source: source.id, ranAt: ranAt, ok: true, fetched: fetched.length, added: added.length),
         );
-        context.out.writeln('ok ${source.name}: ${fetched.length} fetched, ${added.length} new, $passed kept');
+        context.out.writeln(
+          'ok ${source.name}: ${fetched.length} fetched, ${added.length} new, $passed kept'
+          '${repeated == 0 ? '' : ', $repeated already kept from another posting'}',
+        );
       }
 
       final waiting = store.withStatus(OpportunityStatus.newItem).length;

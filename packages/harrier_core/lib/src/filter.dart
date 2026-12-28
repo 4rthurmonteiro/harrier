@@ -199,10 +199,7 @@ final class OpportunityFilter {
     const rule = 'deadline';
     final deadline = opportunity.deadline;
     if (deadline == null) return const RuleResult(rule, RuleOutcome.pass, 'no deadline');
-    final now = _clock();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(deadline.year, deadline.month, deadline.day);
-    return day.isBefore(today)
+    return opportunity.isClosedAt(_clock())
         ? RuleResult(rule, RuleOutcome.fail, 'closed on ${_date(deadline)}')
         : RuleResult(rule, RuleOutcome.pass, 'open until ${_date(deadline)}');
   }

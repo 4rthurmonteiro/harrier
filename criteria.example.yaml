@@ -169,7 +169,12 @@ scoring:
     - Embedded
     - IoT
 
-# Companies watched through their public job boards.
+# Companies watched through their public job boards, by the name in the address
+# of the board. Each one is a source of its own.
+#   https://job-boards.greenhouse.io/<name>  (or boards.greenhouse.io/<name>)
+#   https://jobs.lever.co/<name>             (or jobs.eu.lever.co/<name>)
+#   https://jobs.ashbyhq.com/<name>
+# Example: greenhouse: [gitlab]
 watched_companies:
   greenhouse: []
   lever: []

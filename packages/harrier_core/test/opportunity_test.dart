@@ -16,6 +16,20 @@ void main() {
       expect(opportunity.deadline, isNull);
     });
 
+    test('is closed only after the last day', () {
+      Opportunity until(DateTime? deadline) => Opportunity(
+        source: 'x',
+        kind: OpportunityKind.job,
+        title: 'x',
+        url: Uri.parse('https://example.com'),
+        deadline: deadline,
+      );
+      final lastDay = DateTime(2026, 12, 8);
+      expect(until(lastDay).isClosedAt(DateTime(2026, 12, 8, 23, 59)), isFalse);
+      expect(until(lastDay).isClosedAt(DateTime(2026, 12, 9)), isTrue);
+      expect(until(null).isClosedAt(DateTime(2026, 12, 9)), isFalse);
+    });
+
     test('computes its hash from source and external id', () {
       final url = Uri.parse('https://example.com/jobs/1');
       final opportunity = Opportunity(

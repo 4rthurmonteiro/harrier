@@ -1,6 +1,6 @@
 # Sources
 
-What each connector reads, what the service asks in return, and what we found when we checked it. Checked on 2026-12-08.
+What each connector reads, what the service asks in return, and what we found when we checked it. Checked on 2026-12-08, and the company boards on 2026-12-27.
 
 Every connector sends `User-Agent: harrier (+https://github.com/4rthurmonteiro/harrier)`. The digest shows the source name next to each item and links to the posting on the source, which is what the services below ask for.
 
@@ -8,7 +8,8 @@ To check that the real APIs still answer in the shape the connectors expect:
 
 ```sh
 cd packages/harrier_sources
-dart run tool/live_check.dart
+dart run tool/live_check.dart                             # every source
+dart run tool/live_check.dart remoteok greenhouse:gitlab  # only these
 ```
 
 ## Remote OK
@@ -65,6 +66,35 @@ dart run tool/live_check.dart
   - Pay is read from the first line of the body with an amount, like `R$ 15.000 a R$ 18.000`. Amounts in BRL without a period are monthly.
   - Pull requests (the API lists them with issues), notices labeled `Avisos`, and issues opened more than 45 days ago are skipped: some stay open long after the job is filled.
 - **Terms:** GitHub's API terms allow this use within the rate limits. Links go to the issue on GitHub, where the post says how to apply.
+
+## Company boards: Greenhouse, Lever and Ashby
+
+The companies in `watched_companies`, by the name in the address of their board. Each one is a source of its own, like `greenhouse:gitlab`, so a company that fails is reported by name and does not hold back the others. A name that is not there fails with a message that says so.
+
+Every open job comes in, however old, since a board only lists what is open. The first run of a big company brings hundreds; the filter and the cutoff take care of them.
+
+### Greenhouse
+
+- **Endpoint:** `GET https://boards-api.greenhouse.io/v1/boards/<company>/jobs?content=true&pay_transparency=true`, the public [Job Board API](https://developers.greenhouse.io/job-board.html). No key.
+- **Fields used:** `id`, `title`, `company_name`, `absolute_url`, `location.name`, `content` (HTML with its tags escaped), `first_published`, `application_deadline`, `pay_input_ranges` (in cents).
+- **Work model:** the API does not say it. Remote jobs carry the word in the location. A job that only names a place counts as onsite, or hybrid when the text describes hybrid work, unless the text offers remote work, which leaves it unknown.
+- **Pay:** used only when there is a single range. Several mean one per place, and nothing says which one applies.
+
+### Lever
+
+- **Endpoint:** `GET https://api.lever.co/v0/postings/<company>?mode=json`, the public [Postings API](https://github.com/lever/postings-api). No key. Companies hosted in Europe answer on `api.eu.lever.co`, which is tried when the first host does not know the company.
+- **Fields used:** `id`, `text` (the title), `hostedUrl`, `categories` (`commitment`, `location`, `allLocations`), `workplaceType`, `descriptionPlain`, `lists`, `additionalPlain`, `salaryRange`, `createdAt`.
+- **Contract:** `commitment` is free text chosen by each company. Only the ones that say contract or freelance are read. A `workplaceType` of `unspecified` is read from the location, as on Greenhouse.
+- **Company:** the API does not give its name, so the one from the criteria file is shown.
+
+### Ashby
+
+- **Endpoint:** `GET https://api.ashbyhq.com/posting-api/job-board/<company>?includeCompensation=true`, the public [job posting API](https://developers.ashbyhq.com/docs/public-job-posting-api). No key.
+- **Fields used:** `id`, `title`, `jobUrl`, `location`, `secondaryLocations`, the country in each `address`, `workplaceType`, `employmentType`, `descriptionPlain`, `compensation.summaryComponents`, `publishedAt`. Jobs with `isListed` false are skipped: they are only for people who were sent the link.
+- **Work model:** `workplaceType` and not `isRemote`, which is also true for hybrid jobs.
+- **Pay:** used only when there is a single salary, as on Greenhouse.
+
+**Terms:** the three APIs are published for reading job boards without a key. Links go to the posting on the company's board.
 
 ## Brazilian boards that were left out
 

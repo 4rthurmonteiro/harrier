@@ -35,23 +35,38 @@ StoredOpportunity _item(
 
 void main() {
   group('selectForDigest', () {
+    final today = DateTime(2026, 12, 8, 7);
+
+    test('leaves out items whose deadline passed while they waited', () {
+      final picked = selectForDigest([
+        _item('yesterday', score: 90, deadline: DateTime(2026, 12, 7)),
+        _item('today', score: 80, deadline: DateTime(2026, 12, 8)),
+        _item('open', score: 70),
+      ], now: today);
+      expect(picked.map((item) => item.opportunity.externalId), ['today', 'open']);
+    });
+
     test('puts scored items first, best first, then the newest', () {
       final picked = selectForDigest([
         _item('a', published: DateTime.utc(2026, 12, 1)),
         _item('b', score: 70),
         _item('c', published: DateTime.utc(2026, 12, 7)),
         _item('d', score: 90),
-      ]);
+      ], now: today);
       expect(picked.map((item) => item.opportunity.externalId), ['d', 'b', 'c', 'a']);
     });
 
     test('leaves out items below the cutoff but keeps unscored ones', () {
-      final picked = selectForDigest([_item('a', score: 40), _item('b', score: 60), _item('c')], cutoffScore: 60);
+      final picked = selectForDigest(
+        [_item('a', score: 40), _item('b', score: 60), _item('c')],
+        now: today,
+        cutoffScore: 60,
+      );
       expect(picked.map((item) => item.opportunity.externalId), ['b', 'c']);
     });
 
     test('holds at most ten items', () {
-      expect(selectForDigest([for (var i = 0; i < 15; i++) _item('$i')]), hasLength(digestLimit));
+      expect(selectForDigest([for (var i = 0; i < 15; i++) _item('$i')], now: today), hasLength(digestLimit));
     });
   });
 

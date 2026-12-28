@@ -25,7 +25,6 @@ final class ListCommand extends HarrierCommand {
   @override
   Future<int> run() async {
     final status = OpportunityStatus.fromKey(argResults!['status'] as String);
-    final names = sourceNames();
     final store = openStore();
     try {
       final items = store.withStatus(status);
@@ -33,6 +32,7 @@ final class ListCommand extends HarrierCommand {
         context.out.writeln('No opportunities with status ${status.key}.');
         return ExitCode.ok;
       }
+      final names = sourceNames(items.map((item) => item.opportunity.source));
       for (final item in items) {
         final opportunity = item.opportunity;
         final source = names[opportunity.source] ?? opportunity.source;

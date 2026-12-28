@@ -59,6 +59,13 @@ void main() {
       expect(parse(r'R$ 500')?.period, PayPeriod.unknown);
     });
 
+    test('reads weekly pay, but not weekly hours', () {
+      expect(parse(r'$2,000/week'), const Pay(currency: 'USD', min: 2000, max: 2000, period: PayPeriod.week));
+      expect(parse('€1.5k / wk')?.period, PayPeriod.week);
+      expect(parse(r'R$ 2.500/semana')?.period, PayPeriod.week);
+      expect(parse(r'$120k, 40h/week')?.period, PayPeriod.year);
+    });
+
     test('leaves small amounts without a period as unknown', () {
       expect(parse(r'$500')?.period, PayPeriod.unknown);
     });

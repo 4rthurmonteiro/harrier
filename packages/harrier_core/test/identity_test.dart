@@ -74,4 +74,27 @@ void main() {
       );
     });
   });
+
+  group('sameJobKey', () {
+    String? key(String title, String? organization, {OpportunityKind kind = OpportunityKind.job}) => sameJobKey(
+      Opportunity(source: 'x', kind: kind, title: title, organization: organization, url: Uri.parse('https://x.com')),
+    );
+
+    test('ignores case, punctuation and spaces', () {
+      expect(key('Desenvolvedor(a) Sênior - React', 'Hause Tech'), key('desenvolvedor a  sênior react', 'HAUSE-TECH'));
+    });
+
+    test('tells other titles, companies and languages apart', () {
+      expect(key('Engineer', 'Acme'), isNot(key('Engineer', 'Beta')));
+      expect(key('Engineer', 'Acme'), isNot(key('Engineer II', 'Acme')));
+      expect(key('C++ Developer', 'Acme'), isNot(key('C# Developer', 'Acme')));
+    });
+
+    test('is null without a company, and for tenders and grants', () {
+      expect(key('Engineer', null), isNull);
+      expect(key('Engineer', ' - '), isNull);
+      expect(key('Consulting', 'City', kind: OpportunityKind.tender), isNull);
+      expect(key('Innovation', 'Fund', kind: OpportunityKind.grant), isNull);
+    });
+  });
 }

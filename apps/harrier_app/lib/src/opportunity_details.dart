@@ -120,7 +120,8 @@ class OpportunityDetails extends StatelessWidget {
         },
       ),
     if (opportunity.pay case final pay?) ('Pay', '$pay'),
-    if (opportunity.deadline case final deadline?) ('Apply by', day(deadline)),
+    if (opportunity.deadline case final deadline?)
+      (opportunity.isClosedAt(DateTime.now()) ? 'Closed on' : 'Apply by', day(deadline)),
     if (opportunity.publishedAt case final published?) ('Published', day(published)),
     ('First seen', day(item.firstSeen.toLocal())),
   ];

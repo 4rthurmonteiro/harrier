@@ -19,8 +19,8 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  final _names = sourceNames();
   late final AppLifecycleListener _lifecycle;
+  late Map<String, String> _names = _readNames();
   int _page = 0;
 
   /// Goes up when the history may have changed, so the pages read it again.
@@ -39,7 +39,12 @@ class _HomeShellState extends State<HomeShell> {
     super.dispose();
   }
 
-  void _reload() => setState(() => _revision++);
+  Map<String, String> _readNames() => sourceNames(widget.store.sourceRuns().keys);
+
+  void _reload() => setState(() {
+    _names = _readNames();
+    _revision++;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +54,10 @@ class _HomeShellState extends State<HomeShell> {
           NavigationRail(
             selectedIndex: _page,
             labelType: NavigationRailLabelType.all,
-            onDestinationSelected: (page) => setState(() {
+            onDestinationSelected: (page) {
               _page = page;
-              _revision++;
-            }),
+              _reload();
+            },
             destinations: const [
               NavigationRailDestination(
                 icon: Icon(Icons.work_outline),
