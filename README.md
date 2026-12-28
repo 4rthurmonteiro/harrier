@@ -19,7 +19,7 @@ A harrier is a hawk that hunts by gliding low over open fields, scanning the gro
 2. **Normalize** everything into one `Opportunity` model.
 3. **Deduplicate** against a local SQLite history, so nothing shows up twice.
 4. **Filter** with fixed rules from your criteria: work model, accepted contract types (contractor, CLT, PJ, freelance), currency and minimum pay, open to your country, deadline still ahead.
-5. **Score** what is left with an LLM, from 0 to 100, against your base resume and criteria.
+5. **Score** what is left from 0 to 100, with rules from your criteria and the technologies a local model reads in each posting. See [docs/SCORING.md](docs/SCORING.md).
 6. **Email** a daily digest with at most 10 items. Links in the email mark an item as applied or dismissed.
 
 ## Sources
@@ -49,7 +49,7 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 - [x] Daily cron on a home server
 
 ### Phase 2: scoring and email alerts
-- [ ] LLM scoring from the base resume
+- [x] Scoring with fixed rules and Apple's on-device model
 - [ ] Reader for job alert emails (LinkedIn, Arc, Toptal, lemon.io, Proxify, Turing, Upwork)
 - [ ] HTML digest with status links
 
@@ -60,7 +60,7 @@ Endpoints, terms of use and how each one is read: [docs/SOURCES.md](docs/SOURCES
 
 ### Phase 4: showcase
 - [ ] Docs on writing a new connector
-- [ ] A tab in the Kestrel desktop app, if it fits
+- [ ] Flutter desktop app for macOS, Linux and Windows, on the same history as the CLI: jobs by score, status and sources
 
 ## Development
 
@@ -77,19 +77,20 @@ dart run melos run test
 | --- | --- |
 | `harrier_core` | `Opportunity` model, hashing, filter rules and the `Source` interface |
 | `harrier_sources` | One connector per source |
-| `harrier_scoring` | LLM score from the base resume and the criteria file |
+| `harrier_scoring` | Score from the criteria file and a local model that reads each posting |
 | `harrier_store` | SQLite history with deduplication and status |
 | `harrier_digest` | Digest email sent through the Gmail API |
-| `harrier_cli` | `run`, `digest`, `list`, `mark`, `sources` and `notify` commands |
+| `harrier_cli` | `run`, `score`, `digest`, `list`, `mark`, `sources` and `notify` commands |
 
 Copy `criteria.example.yaml` to `criteria.yaml` and adjust it. Secrets only go in environment variables.
 
 ## Usage
 
 ```sh
-dart run harrier_cli:harrier run                 # collect, dedupe, filter and store
+dart run harrier_cli:harrier run                 # collect, dedupe, filter, score and store
 dart run harrier_cli:harrier run --only remoteok # just one source
 dart run harrier_cli:harrier list                # what is waiting, with short ids
+dart run harrier_cli:harrier score               # score them again after changing the criteria
 dart run harrier_cli:harrier mark 1a2b3c4d applied
 dart run harrier_cli:harrier digest --dry-run    # print today's digest
 dart run harrier_cli:harrier digest              # email it through Gmail
@@ -98,14 +99,14 @@ dart run harrier_cli:harrier sources             # each source and its last run
 
 To run it every morning with cron or launchd, and hear about failures, see [docs/DEPLOY.md](docs/DEPLOY.md).
 
-Harrier reads `criteria.yaml` from the current directory, then from `~/.harrier` (or `HARRIER_HOME`). The database lives at `~/.harrier/harrier.db`. Both can be set with `--criteria` and `--db`. Exit code 0 means every source worked, 1 means something failed (the message goes to stderr) and 64 means a usage error, so a cron job can alert on anything other than 0. To send the digest, set the Gmail variables described in [docs/GMAIL.md](docs/GMAIL.md).
+Harrier reads `criteria.yaml` from the current directory, then from `~/.harrier` (or `HARRIER_HOME`). The database lives at `~/.harrier/harrier.db`. Both can be set with `--criteria` and `--db`. Exit code 0 means every source and the scoring worked, 1 means something failed (the message goes to stderr) and 64 means a usage error, so a cron job can alert on anything other than 0. To send the digest, set the Gmail variables described in [docs/GMAIL.md](docs/GMAIL.md).
 
 ## Principles
 
 - **Free to run.** Public endpoints and your own accounts.
 - **Your data stays with you.** Harrier runs on your machine or your own server.
 - **Quiet by default.** No email on days with nothing above the cutoff.
-- **Dart all the way.**
+- **Dart all the way.** The one exception is a small Swift helper, the only way to reach Apple's model.
 
 ## License
 

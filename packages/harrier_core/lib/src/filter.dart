@@ -1,5 +1,6 @@
 import 'criteria.dart';
 import 'opportunity.dart';
+import 'words.dart';
 
 /// How an opportunity did on one rule.
 enum RuleOutcome {
@@ -48,8 +49,8 @@ final class OpportunityFilter {
   final Criteria criteria;
   final DateTime Function() _clock;
 
-  late final List<RegExp> _titlePatterns = criteria.allTitles.map(_wordPattern).toList();
-  late final List<RegExp> _keywordPatterns = criteria.descriptionKeywords.map(_wordPattern).toList();
+  late final List<RegExp> _titlePatterns = criteria.allTitles.map(wordPattern).toList();
+  late final List<RegExp> _keywordPatterns = criteria.descriptionKeywords.map(wordPattern).toList();
 
   FilterVerdict check(Opportunity opportunity) => FilterVerdict(opportunity, [
     _profile(opportunity),
@@ -183,11 +184,11 @@ final class OpportunityFilter {
     }
     for (final country in criteria.countries) {
       for (final alias in _countryAliases[country] ?? [country]) {
-        if (_wordPattern(alias).hasMatch(location)) return RuleResult(rule, RuleOutcome.pass, 'open to `$alias`');
+        if (wordPattern(alias).hasMatch(location)) return RuleResult(rule, RuleOutcome.pass, 'open to `$alias`');
       }
     }
     for (final region in _knownRegions) {
-      if (_wordPattern(region).hasMatch(location)) {
+      if (wordPattern(region).hasMatch(location)) {
         return RuleResult(rule, RuleOutcome.fail, 'limited to `$location`');
       }
     }
@@ -209,20 +210,6 @@ final class OpportunityFilter {
 
 String _date(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-
-/// Matches [term] as whole words, ignoring case.
-///
-/// Short acronyms like `US` or `EU` keep their case, so `us` in a sentence does
-/// not count as the United States.
-RegExp _wordPattern(String term) {
-  final trimmed = term.trim();
-  final acronym = trimmed.length <= 4 && trimmed == trimmed.toUpperCase() && trimmed != trimmed.toLowerCase();
-  return RegExp(
-    '(?<![\\p{L}\\p{N}])${RegExp.escape(trimmed)}(?![\\p{L}\\p{N}])',
-    caseSensitive: acronym,
-    unicode: true,
-  );
-}
 
 /// Titles of engineering roles. A description keyword only counts in one of
 /// these, so a sales role at an AI-native company does not pass on its keywords.

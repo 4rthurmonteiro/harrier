@@ -10,9 +10,11 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 
 ## Decisões já tomadas
 
-- Linguagem: Dart sempre. Monorepo com Melos, no mesmo desenho do Kestrel.
+- Linguagem: Dart sempre. Monorepo com Melos, no mesmo desenho do Kestrel. Única exceção: o auxiliar em Swift do harrier_scoring, porque o modelo da Apple só tem API em Swift.
+- Nota: modelo local da Apple (Foundation Models), decidido em 27/12/2026. O modelo só extrai as tecnologias de cada vaga; a nota sai de regras fixas em Dart, porque ele julga mal quando dá a nota direto. Ver `docs/SCORING.md`.
 - Entrega: digest por email (Gmail), um por dia, no máximo 10 itens, sem email em dia vazio.
 - Open-source e vitrine para consultorias, como o Kestrel.
+- CLI e app desktop próprio em Flutter, como no Kestrel (decidido em 27/12/2026, no lugar de uma aba no app do Kestrel). O app fica em `apps/harrier_app` e abre o mesmo banco da CLI. Regra: a lógica fica nos pacotes; CLI e app são camadas finas.
 - Editais e consultorias entram, não só vagas.
 - Roda num cron em um servidor próprio; GitHub Actions é plano B.
 - Logo pronta em `assets/`: mascote gavião-tesoura no mesmo estilo do Kestrel, tile verde com linhas de campo.
@@ -31,10 +33,11 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 | --- | --- |
 | harrier_core | Modelo Opportunity (tipo, fonte, regime de contratação, modelo de trabalho, moeda, valor, prazo, link, hash), regras de filtro, interface Source |
 | harrier_sources | Um conector por fonte |
-| harrier_scoring | Nota com LLM a partir do currículo base e de um YAML de critérios |
+| harrier_scoring | Nota por regras do YAML de critérios, com as tecnologias que o modelo local da Apple lê em cada vaga |
 | harrier_store | SQLite (pacote sqlite3) com histórico e status |
 | harrier_digest | HTML do email e envio pela API do Gmail |
-| harrier_cli | Comandos run, digest, mark, sources |
+| harrier_cli | Comandos run, score, digest, list, mark, sources, notify |
+| harrier_app (em `apps/`, a fazer) | App desktop em Flutter para ver as oportunidades com nota e motivo, mudar o status e acompanhar as fontes |
 
 Critérios num YAML versionado; segredos só em variáveis de ambiente.
 
@@ -44,7 +47,6 @@ Ver o README (tabela de fontes e roadmap). As APIs de job boards (RemoteOK, Remo
 
 ## Decisões em aberto
 
-- Qual LLM dá a nota: API paga ou modelo local no servidor
 - Nota de corte inicial (sugestão: 60)
 - Empresas vigiadas no Greenhouse, Lever e Ashby
 - UFs do Sebrae além de Alagoas

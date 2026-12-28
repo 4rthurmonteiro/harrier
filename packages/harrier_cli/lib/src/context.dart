@@ -45,6 +45,13 @@ final class CliContext {
     return File(local).existsSync() ? local : p.join(home, 'criteria.yaml');
   }
 
+  /// The program that reads the technologies a posting asks for, see
+  /// docs/SCORING.md: `HARRIER_STACK_BIN` when set, else `bin/harrier-stack` in [home].
+  String get stackHelperPath {
+    final override = environment['HARRIER_STACK_BIN'];
+    return override != null && override.isNotEmpty ? override : p.join(home, 'bin', 'harrier-stack');
+  }
+
   /// The history database: [option] when given, else `harrier.db` in [home].
   String databasePath(String? option) =>
       option != null ? p.absolute(workingDirectory, option) : p.join(home, 'harrier.db');

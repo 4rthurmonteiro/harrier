@@ -13,6 +13,7 @@ import 'commands/list_command.dart';
 import 'commands/mark_command.dart';
 import 'commands/notify_command.dart';
 import 'commands/run_command.dart';
+import 'commands/score_command.dart';
 import 'commands/sources_command.dart';
 import 'context.dart';
 
@@ -37,6 +38,7 @@ final class HarrierRunner extends CommandRunner<int> {
     addCommand(RunCommand());
     addCommand(SourcesCommand());
     addCommand(ListCommand());
+    addCommand(ScoreCommand());
     addCommand(MarkCommand());
     addCommand(DigestCommand());
     addCommand(NotifyCommand());

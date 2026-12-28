@@ -137,6 +137,38 @@ min_pay:
 # Items scored below this are not emailed.
 cutoff_score: 60
 
+# How a job is scored, from 0 to 100. See docs/SCORING.md. Without this section
+# nothing is scored, and the digest shows the newest jobs first.
+scoring:
+  # Points for the title group that matches, from 0 to 60. A group left out is worth 35.
+  title_points:
+    flutter_mobile: 55
+    ai_native: 50
+    ai_engineer: 50
+    forward_deployed: 40
+    developer_productivity: 35
+    startup_generalist: 30
+    edge_ai_iot: 40
+
+  # Worth 30 points when the job asks for any of them.
+  core_skills:
+    - Flutter
+    - Dart
+
+  # Worth 15 points when the job asks for any of them and for no core skill.
+  related_skills:
+    - React Native
+    - Swift
+    - SwiftUI
+    - Kotlin
+    - iOS
+    - Android
+    - LLM
+    - RAG
+    - MCP
+    - Embedded
+    - IoT
+
 # Companies watched through their public job boards.
 watched_companies:
   greenhouse: []

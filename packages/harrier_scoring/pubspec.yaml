@@ -1,5 +1,5 @@
 name: harrier_scoring
-description: "LLM scoring for Harrier, against a base resume and the criteria file."
+description: "Job scoring for Harrier: rules from the criteria file and a local model that reads each posting."
 version: 0.1.0
 repository: https://github.com/4rthurmonteiro/harrier
 publish_to: none
@@ -13,4 +13,5 @@ dependencies:
 
 dev_dependencies:
   lints: ^6.1.0
+  path: ^1.9.1
   test: ^1.33.0
