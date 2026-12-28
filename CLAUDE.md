@@ -37,7 +37,7 @@ Objetivo: ninguém precisar garimpar vagas todo dia.
 | harrier_store | SQLite (pacote sqlite3) com histórico e status |
 | harrier_digest | HTML do email e envio pela API do Gmail |
 | harrier_cli | Comandos run, score, digest, list, mark, sources, notify |
-| harrier_app (em `apps/`, a fazer) | App desktop em Flutter para ver as oportunidades com nota e motivo, mudar o status e acompanhar as fontes |
+| harrier_app (em `apps/`) | App desktop em Flutter para ver as oportunidades com nota e motivo, mudar o status e acompanhar as fontes |
 
 Critérios num YAML versionado; segredos só em variáveis de ambiente.
 

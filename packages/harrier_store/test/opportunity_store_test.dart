@@ -209,6 +209,27 @@ void main() {
     });
   });
 
+  test('latest gives the newest first, up to a limit', () {
+    store.addNew([_job('1'), _job('2')], now: monday);
+    store.addNew([_job('3')], now: tuesday);
+    expect(store.latest(OpportunityStatus.newItem, limit: 1).single.opportunity.externalId, '3');
+    expect(store.latest(OpportunityStatus.newItem, limit: 10), hasLength(3));
+    expect(store.latest(OpportunityStatus.sent, limit: 10), isEmpty);
+  });
+
+  test('counts by source and status, and lists scores', () {
+    expect(store.counts(), isEmpty);
+    store.addNew([_job('1'), _job('2'), _job('3')], now: monday);
+    store.setStatus(_job('3').hash, OpportunityStatus.filtered);
+    store.setScore(_job('1').hash, 40, 'So so');
+    store.setScore(_job('2').hash, 90, 'Good');
+    expect(store.counts(), {
+      'remoteok': {OpportunityStatus.newItem: 2, OpportunityStatus.filtered: 1},
+    });
+    expect(store.scores(OpportunityStatus.newItem), [90, 40]);
+    expect(store.scores(OpportunityStatus.filtered), isEmpty);
+  });
+
   test('the filtered status round trips', () {
     store.addNew([_job('1')], now: monday);
     store.setStatus(_job('1').hash, OpportunityStatus.filtered);

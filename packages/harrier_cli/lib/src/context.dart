@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:harrier_store/harrier_store.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
@@ -27,15 +28,7 @@ final class CliContext {
   final DateTime Function() clock;
 
   /// Where Harrier keeps its files, `~/.harrier` unless `HARRIER_HOME` is set.
-  String get home {
-    final override = environment['HARRIER_HOME'];
-    if (override != null && override.isNotEmpty) return override;
-    final userHome = Platform.isWindows ? environment['USERPROFILE'] : environment['HOME'];
-    if (userHome == null || userHome.isEmpty) {
-      throw StateError('Cannot find the home directory. Set HARRIER_HOME.');
-    }
-    return p.join(userHome, '.harrier');
-  }
+  String get home => harrierHome(environment);
 
   /// The criteria file: [option] when given, else `criteria.yaml` in the
   /// working directory when there is one, else `criteria.yaml` in [home].
@@ -53,6 +46,5 @@ final class CliContext {
   }
 
   /// The history database: [option] when given, else `harrier.db` in [home].
-  String databasePath(String? option) =>
-      option != null ? p.absolute(workingDirectory, option) : p.join(home, 'harrier.db');
+  String databasePath(String? option) => option != null ? p.absolute(workingDirectory, option) : databasePathIn(home);
 }

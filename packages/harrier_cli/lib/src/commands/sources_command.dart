@@ -1,3 +1,5 @@
+import 'package:harrier_sources/harrier_sources.dart';
+
 import '../runner.dart';
 
 /// `harrier sources`: every source and how its last fetch went.

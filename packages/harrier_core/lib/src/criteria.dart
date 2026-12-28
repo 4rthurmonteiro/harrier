@@ -55,6 +55,9 @@ final class ScoringCriteria {
   final List<String> relatedSkills;
 }
 
+/// The cutoff score of a criteria file that sets none.
+const defaultCutoffScore = 60;
+
 /// What a person is looking for, read from `criteria.yaml`.
 ///
 /// See `criteria.example.yaml` at the repository root for every key.
@@ -68,7 +71,7 @@ final class Criteria {
     required this.currencies,
     required this.countries,
     this.minPay = const MinPay(),
-    this.cutoffScore = 60,
+    this.cutoffScore = defaultCutoffScore,
     this.scoring,
     this.watchedCompanies = const WatchedCompanies(),
   });
@@ -177,7 +180,7 @@ final class _Reader {
     final minPay = _optionalMap(root['min_pay'], 'min_pay');
     final watched = _optionalMap(root['watched_companies'], 'watched_companies');
 
-    final cutoff = root['cutoff_score'] ?? 60;
+    final cutoff = root['cutoff_score'] ?? defaultCutoffScore;
     if (cutoff is! int || cutoff < 0 || cutoff > 100) {
       throw CriteriaException('cutoff_score', 'expected a whole number from 0 to 100, got `$cutoff`');
     }

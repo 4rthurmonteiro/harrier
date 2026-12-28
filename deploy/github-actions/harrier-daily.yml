@@ -27,10 +27,11 @@ jobs:
       HARRIER_DIGEST_TO: ${{ secrets.HARRIER_DIGEST_TO }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dart-lang/setup-dart@v1
+      - uses: subosito/flutter-action@v2 # brings Dart; the desktop app shares the workspace
         with:
-          sdk: stable
-      - run: dart pub get
+          channel: stable
+          cache: true
+      - run: flutter pub get
 
       # The history database lives in the Actions cache between runs, so items
       # already seen are not sent again. A cache unused for 7 days is dropped.

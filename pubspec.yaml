@@ -11,6 +11,7 @@ workspace:
   - packages/harrier_store
   - packages/harrier_digest
   - packages/harrier_cli
+  - apps/harrier_app
 
 dev_dependencies:
   lints: ^6.1.0
@@ -23,14 +24,23 @@ melos:
       run: dart analyze --fatal-infos
     format:
       description: Format every package.
-      run: dart format packages
+      run: dart format packages apps
     format:check:
       description: Fail if any file is not formatted.
-      run: dart format --output=none --set-exit-if-changed packages
+      run: dart format --output=none --set-exit-if-changed packages apps
     test:
-      description: Run the tests of every package that has them.
+      description: Run the tests of every Dart package that has them.
       exec:
         command: dart test
         concurrency: 1
       packageFilters:
         dirExists: test
+        flutter: false
+    test:app:
+      description: Run the tests of the desktop app.
+      exec:
+        command: flutter test
+        concurrency: 1
+      packageFilters:
+        dirExists: test
+        flutter: true
